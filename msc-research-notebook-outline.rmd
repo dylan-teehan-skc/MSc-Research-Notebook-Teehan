@@ -92,7 +92,12 @@ Update this section at the end of *every* week. Keep reflections concise, focusi
   - Sent email asking for supervision
   - Downloaded zotero (different laptop than FYP)
   - Downloaded zotero connector with google docs
+  - Used google scholar with keyword based literature search, filtered by papers published since 2026 to capture recent advancements within this field.
+  - Started with broad search strings ie "agentic AI" OR "LLM agent" workflow, moved to more narrow strings like "Self Optimising" AND "Agentic Systems".
+  - Screened title, then looked into abstract to check how relevant papers are.
+  - If I found a relevant paper I would check its cited by / related articles to see if they are interesting.
 - **Key Insights / Discoveries:**
+  - The agentic AI space is moving quickly, information and systems in this area are rapidly changing - finding a topic that won't be redundant / irrelevant in the next few months may be a problem.
 - **Obstacles Encountered & How You Overcame Them:**
 - **Plan for Next Week:**
 
