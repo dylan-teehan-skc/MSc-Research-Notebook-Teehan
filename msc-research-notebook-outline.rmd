@@ -13,7 +13,9 @@ Use this section to map out how your project evolves over the block. Whenever yo
 
 ### Current Working Research Question(s)
 
-> *Last Updated: [DD/MM/YYYY]* \* What is your precise, primary research question right now?
+> *Last Updated: 06/07/2026*
+
+As of today I do not have a precise research question, My broad topic area is AI Agentic Systems / Agent Workflows.
 
 ### The Pivot Log
 
@@ -63,18 +65,30 @@ In line with academic integrity policies, any use of digital tools (AI search en
 
 Update this section at the end of *every* week. Keep reflections concise, focusing on **actions taken**, **obstacles hit**, and **next steps**.
 
-### Week 01: Focus Area - [e.g., Topic Selection]
+### Week 01: Focus Area - Topic Selection and Re-Review of FYP
 
 - **Activities Completed:**
-  - [Item 1]
-  - [Item 2]
+  - Re-reviewed my FYP and related areas (to get some inspiration for my thesis topic)
+  - Scoped my research to the Agentic Systems / Workflows Area
+  - Reviewed Asigned literature
 - **Key Insights / Discoveries:**
+  - Combining quantitative and qualitative strategies is really hard to do correctly.
+  - You need a smart way to mix both quantitative and qualitative strategies, if you only look at once or the other you tend to lack proof.
+  - Chosing a broad topic area is easy, but narrowing it down to a specific research question within this area is seeming to be challenging for me.
+  - To actually understand data, you need to avoid bias and asssumptions - you need to sit look at it and let it suprise you.
+  - You need to include how the bigger picture / atmosphere affects something rather than just taking the first thoughts you have and running with it.
+  - The problem you are trying to solve should dictate what research tools you pick, you shouldn't just pick soemthing as this is what you are "used to".
 - **Obstacles Encountered & How You Overcame Them:**
+  - Transitioning from a broad topic area to a focused reseach question is challenging, to overcome this im starting to explore associated literature in this area, im hoping this literature will spark an idea / put me on a good path to make a decision on my topic.
 - **Plan for Next Week:**
+  - Draft of reseach proposal pitch.
+  - Set up reference management tool.
+  - Send email asking for supervisor.
+  - Review literature in the Agentic AI System area.
+  - Chose research methods, using the knowledge learned from the asigned literature.
 
 ### Week 02: Focus Area - [e.g., Refining the Research Question]
-
-- 
+  - 
 
   ## **Activities Completed:**
 
