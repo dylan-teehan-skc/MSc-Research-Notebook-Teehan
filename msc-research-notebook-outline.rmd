@@ -87,7 +87,8 @@ Update this section at the end of *every* week. Keep reflections concise, focusi
   - Review literature in the Agentic AI System area.
   - Chose research methods, using the knowledge learned from the asigned literature.
 
-### Week 02: Focus Area - [e.g., Refining the Research Question]
+### Week 02: Focus Area - Research in order to refine the research question and thesis topic.
+
 - **Activities Completed:**
   - Sent email asking for supervision
   - Downloaded zotero (different laptop than FYP)
