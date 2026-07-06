@@ -88,14 +88,12 @@ Update this section at the end of *every* week. Keep reflections concise, focusi
   - Chose research methods, using the knowledge learned from the asigned literature.
 
 ### Week 02: Focus Area - [e.g., Refining the Research Question]
-  - 
-
-  ## **Activities Completed:**
-
+- **Activities Completed:**
+  - Sent email asking for supervision
+  - Downloaded zotero (different laptop than FYP)
+  - Downloaded zotero connector with google docs
 - **Key Insights / Discoveries:**
-
 - **Obstacles Encountered & How You Overcame Them:**
-
 - **Plan for Next Week:**
 
 *(Continue adding weekly blocks as the module progresses)*
