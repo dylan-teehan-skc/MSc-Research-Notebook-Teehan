@@ -97,9 +97,15 @@ Update this section at the end of *every* week. Keep reflections concise, focusi
   - Started with broad search strings ie "agentic AI" OR "LLM agent" workflow, moved to more narrow strings like "Self Optimising" AND "Agentic Systems".
   - Screened title, then looked into abstract to check how relevant papers are.
   - If I found a relevant paper I would check its cited by / related articles to see if they are interesting.
+  - Using literature review to inform me and help me narrow down to a specific topic.
 - **Key Insights / Discoveries:**
   - The agentic AI space is moving quickly, information and systems in this area are rapidly changing - finding a topic that won't be redundant / irrelevant in the next few months may be a problem.
+  - Be skeptical when looking at papers, ensure any claims they propose are real and not outdated. 
+  - Its easy for people to make ridicioulous claims, cross check any claims within papers which I use.
+  - Can define using logical criteria on scopus using  if "this" 'And' etc... helped me to search for papers in a smarter manner.
+  - UL library has good resources on how to use Scopus.
 - **Obstacles Encountered & How You Overcame Them:**
+  - Learned from online lecture how Google Scholar is indexed and now moved over to using more repetuable and reliable databases such as scopus.
 - **Plan for Next Week:**
 
 *(Continue adding weekly blocks as the module progresses)*
