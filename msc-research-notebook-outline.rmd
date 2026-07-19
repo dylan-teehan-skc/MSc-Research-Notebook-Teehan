@@ -111,8 +111,15 @@ Update this section at the end of *every* week. Keep reflections concise, focusi
 
 ### Week 03: Focus Area - Creation of research presentation and refinement of research topic
 - **Activities Completed:**
+ - Continuation of review of literature 
+ - Initial creation of presentation slides, to be refined over the next week
 - **Key Insights / Discoveries:**
-
+ - Give context on metrics - explain why you chose such metrics and what the test result actually means 
+ - Chose your questions wisely, leading questions can introduce bias into your reviews
+ - UL ethics, if I want to do surveys to enhance my papers, I must apply for ethics, which may take some time
+- **Plan for Next Week:**
+ - Research presentation creation 
+ 
 *(Continue adding weekly blocks as the module progresses)*
 
 [**NOTE:**]{.underline} Make sure to regular commits to the GitHub repository as the research notebook is updated. These commits will also form part of the evaluation of your work.
