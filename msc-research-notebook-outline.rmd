@@ -31,13 +31,15 @@ Document any major changes in direction here. (e.g., *"Switched from quantitativ
 
 Do not just copy and paste citations. For every core paper that shapes your final Introduction, document your active reading process here. Also note papers that looked promising but you decided, on review, to exclude them. Note reasons for exclusion.
 
-### [Paper 1 Short Title / Author Year]
+### Survey of Self-Evolving Agents / Gao et al. 2026
 
-- **Full IEEE/APA Citation:**
-- **Why did you select this paper?** (What gap does it address?)
-- **Key Findings & Methodology:**
-- **Limitations/Weaknesses Identified:**
-- **Direct Connection to *Your* Project:** (How does this support or challenge your thesis?)
+- H. Gao et al., "A Survey of Self-Evolving Agents: What, When, How, and Where to Evolve on the Path to Artificial Super Intelligence," Transactions on Machine Learning Research, 2026.
+- This paper was selected as it covers a variety of papers, dicsussing each papers strengths and weaknesses. While previous surveys cover LLM agents generally, they often treat adaptation as a secondary feature. This paper provides the first unified taxonomy specifically dedicated to self-evolving agents.
+- The authors split up their research through 4 different perspectives - What to evolve, when to evolve, how to evolve, and where to evolve. They use the Markov Decision Process (POMDP) framework here.
+- Theres a shift from passive architectures which use fixed data, to actual active artchitetures which evolve and build their own environments and learn. The paper also formalizes a concept called "intra-test-time self-evolution," 
+  which essentially means agents can dynamically rewrite their own strategies or update their context on the fly to tackle a tough problem the second they encounter it. 
+  Automatically discovered multi agent workflows actually seems to outperform the agent structures which humans design.
+- This paper discusses self-improving systems which links directy to my topic, By breaking down exactly what an agent can evolve and when those changes should happen; the paper discusses appropriate frameworks for text based self improving systems.
 
 ### [Paper 2 Short Title / Author Year]
 
@@ -118,8 +120,9 @@ Update this section at the end of *every* week. Keep reflections concise, focusi
  - Chose your questions wisely, leading questions can introduce bias into your reviews
  - UL ethics, if I want to do surveys to enhance my papers, I must apply for ethics, which may take some time
 - **Plan for Next Week:**
- - Research presentation creation 
- 
+ - Research presentation creation
+ - More reviwing of literature 
+
 *(Continue adding weekly blocks as the module progresses)*
 
 [**NOTE:**]{.underline} Make sure to regular commits to the GitHub repository as the research notebook is updated. These commits will also form part of the evaluation of your work.
