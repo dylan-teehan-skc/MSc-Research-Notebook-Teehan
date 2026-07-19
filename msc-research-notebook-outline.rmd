@@ -2,7 +2,7 @@
 
 - **Student Name:** Dylan Teehan
 - **Student ID:** 23365498
-- **Proposed Research Title:** [Broad Topic Area - Self Optimising AI Agent Systems]
+- **Proposed Research Title:** Evaluating Predictive Reward Models to Reduce Computational Overhead in Automated Multi-Agent Workflow Discovery [TBC]
 - **GitHub Repository Link:** https://github.com/dylan-teehan-skc/MSc-Research-Notebook-Teehan.git
 
 ------------------------------------------------------------------------
@@ -15,7 +15,7 @@ Use this section to map out how your project evolves over the block. Whenever yo
 
 > *Last Updated: 19/07/2026*
 
-As of today I do not have a precise research question, My broad topic area is AI Agentic Systems / Agent Workflows.
+To what extent can lightweight predictive reward models filter automatically generated multi-agent topologies to reduce computational costs without degrading final task performance? [TBD]
 
 ### The Pivot Log
 
@@ -23,7 +23,7 @@ Document any major changes in direction here. (e.g., *"Switched from quantitativ
 
 | Date | Previous Direction | New Direction | Reason for Pivot / Academic Justification |
 |:-----------------|:-----------------|:-----------------|:-----------------|
-|  |  |  |  |
+| 19/07/2026 | Broad exploration of AI Agentic Systems and Self-Optimising Agent Workflows without a defined problem statement. | Evaluating the use of lightweight predictive reward models to filter and prune automatically discovered multi-agent workflow topologies. | Literature screening (specifically Gao et al, 2026) revealed that AI agent architecture outperfroms humans, but  the main bottleneck in this area is the computational overhead and API costs. Finding a method to mitigate or remove this bottleneck is pivotal; therefore, my topic will focus specifically on early stage predictive filtering to reduce computational overhead when agents autonomously build their own runtime architectures. |
 
 ------------------------------------------------------------------------
 
