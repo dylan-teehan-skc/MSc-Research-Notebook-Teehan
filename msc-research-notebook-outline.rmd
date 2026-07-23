@@ -123,6 +123,26 @@ Update this section at the end of *every* week. Keep reflections concise, focusi
  - Research presentation creation
  - More reviwing of literature 
 
+### Week 04: Focus Area - Building the Research Pitch and Backing Up the Literature
+
+- **Activities Completed:**
+  - Built the slides and script for the research proposal pitch video.
+  - Went back through the literature to check Gao et al wasnt a one-off, found a few more papers saying the same thing about compute overhead being a bottleneck (AgentSquare, AgentSwift, MASPRM).
+  - Tied my own FYP evaluation issues into the motivation bit of the pitch instead of just citing papers.
+  - Wrote up a scope section, whats actually in scope vs whats not, so I dont end up trying to build a whole new search algorithm by accident.
+  - indentified the risks/bottlenecks for the pitch too 
+- **Key Insights / Discoveries:**
+  - Writing the scope section made me realise how easy it would be to accidentally scope creep into building a new search method or covering loads of frameworks, neither of which I have time for.
+  - Never actually stress tested whether the cheap model is cheaper than just running the simulation, thats a risk I need to check early
+  - Using my own FYP as proof I hit this problem already, makes the whole pitch land better.
+  - Building of the system should only commence when literature review is fully completed.
+- **Obstacles Encountered and How You Overcame Them:**
+  - Wasnt sure how to explain the residency uncertainty without making the whole project sound shaky, fixed this by writing the RQ at more of a general pattern level so it still works even if the system changes.
+  - Hard to actually size the scope this early, so just set some hard limits now instead rather than guessing everything up front.
+- **Plan for Next Week:**
+  - Run a small test to see if this should even be considered as a topic. 
+  - Start looking into actual lightweight reward models. 
+  
 *(Continue adding weekly blocks as the module progresses)*
 
 [**NOTE:**]{.underline} Make sure to regular commits to the GitHub repository as the research notebook is updated. These commits will also form part of the evaluation of your work.
