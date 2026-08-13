@@ -140,9 +140,18 @@ Update this section at the end of *every* week. Keep reflections concise, focusi
   - Wasnt sure how to explain the residency uncertainty without making the whole project sound shaky, fixed this by writing the RQ at more of a general pattern level so it still works even if the system changes.
   - Hard to actually size the scope this early, so just set some hard limits now instead rather than guessing everything up front.
 - **Plan for Next Week:**
-  - Run a small test to see if this should even be considered as a topic. 
   - Start looking into actual lightweight reward models. 
   
+### Week 05: Focus Area - Research Integrity Training
+  - Completed the UL Research Integrity training via Epigeum
+  - Completed all 8 modules of research integrity core and 4 of specialist
+- **Key Insights / Discoveries:**
+   - Good refresher on responsible research practices, such as avoiding irresponsible research practices. These are useful for me to keep in mind.
+   - Research governance vs research ethics. Governance focuses more on institutional, legal and safety and requirements, while ethics review focuses primarily on whether research involving participants meets ethical principles.
+   - Shows why its important to document decisions and methodology clearly.
+- **Plan for Next Week:**
+   - more review of literature and creation of initial template / introduction
+
 *(Continue adding weekly blocks as the module progresses)*
 
 [**NOTE:**]{.underline} Make sure to regular commits to the GitHub repository as the research notebook is updated. These commits will also form part of the evaluation of your work.
