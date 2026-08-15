@@ -163,6 +163,9 @@ Update this section at the end of *every* week. Keep reflections concise, focusi
   - AI regulations are being imposed at a rapid rate, AI Transparency is becoming important especially inside the EU - this could pose an interesting pivot of topic for me\
 - **Obstacles Encountered & How You Overcame Them:**
   - Kept landing on topics that were already covered / papers existed from others who already rersearched them.
+- **Plan for Next Week:**
+  - More research in EU AI Acts
+  - Start writing introduction / lit review from template
 
 *(Continue adding weekly blocks as the module progresses)*
 
