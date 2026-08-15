@@ -145,12 +145,24 @@ Update this section at the end of *every* week. Keep reflections concise, focusi
 ### Week 05: Focus Area - Research Integrity Training
   - Completed the UL Research Integrity training via Epigeum
   - Completed all 8 modules of research integrity core and 4 of specialist
+  - Grabbed a variety of papers that I want to review in the upcoming weeks
 - **Key Insights / Discoveries:**
    - Good refresher on responsible research practices, such as avoiding irresponsible research practices. These are useful for me to keep in mind.
    - Research governance vs research ethics. Governance focuses more on institutional, legal and safety and requirements, while ethics review focuses primarily on whether research involving participants meets ethical principles.
    - Shows why its important to document decisions and methodology clearly.
 - **Plan for Next Week:**
    - more review of literature and creation of initial template / introduction
+
+## Week 06: Testing how my topic compares to recent literature
+  - Read "Agentic Predictor" paper, it closely overlaps with my research question and does alot of the things I was planning to do
+  - Explored different pivots which I could make to differ from this paper - even looked towards completely different domains
+  - Searched online for recent problems / things that havent been solved yet within this space, trying to keep it related to my RQ which I started with
+  - Found the EU AI Act's high-risk provisions which is enforceable 2 August 2026, how does this effect multi-agent systems?
+- **Key Insights / Discoveries:**
+  - Check literature more indepth before converging on a specfic topic 
+  - AI regulations are being imposed at a rapid rate, AI Transparency is becoming important especially inside the EU - this could pose an interesting pivot of topic for me\
+- **Obstacles Encountered & How You Overcame Them:**
+  - Kept landing on topics that were already covered / papers existed from others who already rersearched them.
 
 *(Continue adding weekly blocks as the module progresses)*
 
