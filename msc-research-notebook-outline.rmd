@@ -41,7 +41,18 @@ Do not just copy and paste citations. For every core paper that shapes your fina
   Automatically discovered multi agent workflows actually seems to outperform the agent structures which humans design.
 - This paper discusses self-improving systems which links directy to my topic, By breaking down exactly what an agent can evolve and when those changes should happen; the paper discusses appropriate frameworks for text based self improving systems.
 
-### [Paper 2 Short Title / Author Year]
+### Oversight Has a Capacity: Calibrating Agent Guards to a Subjective, Fatiguing Human
+
+- **Full IEEE/APA Citation:**
+- This paper was selected as it highlights the problem within human-in-the-loop systems, I know myself from working with AI systems that relentess neccesity from AI systems for human intervention cause humans to become careless and they tend to just "assume' the AI has made the right decisions after a porportion of time.
+- This paper highlights a key problem, if a system has 2 different guards - Guard A, requires 5 human escalations a day; whereas Guard B requires 500 escalations a day, which would you presume is safer. Many would say Guard B and it has more human oversight than Guard A. Yet this answer
+  treats the human as a fixed reliable oracle. But the human isnt fixed, by the 300th approval the human is not fixed, they are primed to continue clicking approve. I've seen this problem within those who "Vibe Code", initially the human starts meticulouslly checking every details and code smell but after 
+  a period of time the human is fatigued and they just presume the AI is correct. I've fell into this pit in past residencies, hence this paper really resignated with me. This paper adresses this problem and the tradeoffs between escalting everything vs being very selective with what you escalate.
+- 
+- **Limitations/Weaknesses Identified:**
+- **Direct Connection to *Your* Project:**
+
+### [Paper 3 Short Title / Author Year]
 
 - **Full IEEE/APA Citation:**
 - **Why did you select this paper?**
