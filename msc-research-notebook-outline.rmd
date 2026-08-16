@@ -160,7 +160,8 @@ Update this section at the end of *every* week. Keep reflections concise, focusi
   - Found the EU AI Act's high-risk provisions which is enforceable 2 August 2026, how does this effect multi-agent systems?
 - **Key Insights / Discoveries:**
   - Check literature more indepth before converging on a specfic topic 
-  - AI regulations are being imposed at a rapid rate, AI Transparency is becoming important especially inside the EU - this could pose an interesting pivot of topic for me\
+  - AI regulations are being imposed at a rapid rate, AI Transparency is becoming important especially inside the EU - this could pose an interesting pivot of topic for me
+  - The EU Act which im referencing states that "High-risk AI systems shall be designed and developed in such a way, including with appropriate human-machine interface tools, that they can be effectively overseen by natural persons during the period in which they are in use."
 - **Obstacles Encountered & How You Overcame Them:**
   - Kept landing on topics that were already covered / papers existed from others who already rersearched them.
 - **Plan for Next Week:**
