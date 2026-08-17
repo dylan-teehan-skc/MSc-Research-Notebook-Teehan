@@ -43,6 +43,14 @@ Do not just copy and paste citations. For every core paper that shapes your fina
   Automatically discovered multi agent workflows actually seems to outperform the agent structures which humans design.
 - This paper discusses self-improving systems which links directy to my topic, By breaking down exactly what an agent can evolve and when those changes should happen; the paper discusses appropriate frameworks for text based self improving systems.
 
+### Agentic Predictor
+
+- P. Trirat, W. Jeong, and S. J. Hwang, "Agentic Predictor: Performance Prediction for Agentic Workflows via Multi-View Encoding," arXiv preprint arXiv:2505.19764, 2025.
+- This is the paper I flagged in my Week 06 log as overlapping heavily with my original RQ. I read it in full to confirm exactly how much it overlaps and whether there was still a genuine gap left for me, rather than just excluding it on the abstract alone.
+- A lightweight predictor that estimates whether a candidate multi-agent workflow will succeed on a task without executing it, replacing costly LLM trial and error evaluation. 
+- The predictor only outputs a binary pass/fail signal, so it can't capture more nuanced workflow quality.
+- This paper essentially already solves the problem my original RQ was targeting, and does it well. That's why I pivoted.
+
 ### Oversight Has a Capacity: Calibrating Agent Guards to a Subjective, Fatiguing Human
 
 - **Full IEEE/APA Citation:**
@@ -50,7 +58,6 @@ Do not just copy and paste citations. For every core paper that shapes your fina
 - This paper highlights a key problem, if a system has 2 different guards - Guard A, requires 5 human escalations a day; whereas Guard B requires 500 escalations a day, which would you presume is safer. Many would say Guard B and it has more human oversight than Guard A. Yet this answer
   treats the human as a fixed reliable oracle. But the human isnt fixed, by the 300th approval the human is not fixed, they are primed to continue clicking approve. I've seen this problem within those who "Vibe Code", initially the human starts meticulouslly checking every details and code smell but after 
   a period of time the human is fatigued and they just presume the AI is correct. I've fell into this pit in past residencies, hence this paper really resignated with me. This paper adresses this problem and the tradeoffs between escalting everything vs being very selective with what you escalate.
-- 
 - **Limitations/Weaknesses Identified:**
 - **Direct Connection to *Your* Project:**
 
@@ -61,7 +68,6 @@ Do not just copy and paste citations. For every core paper that shapes your fina
 - **Key Findings & Methodology:**
 - **Limitations/Weaknesses Identified:**
 - **Direct Connection to *Your* Project:**
-
 *(Duplicate this block as you discover new literature throughout the course)*
 
 ------------------------------------------------------------------------
