@@ -2,7 +2,7 @@
 
 - **Student Name:** Dylan Teehan
 - **Student ID:** 23365498
-- **Proposed Research Title:** Evaluating Predictive Reward Models to Reduce Computational Overhead in Automated Multi-Agent Workflow Discovery [TBC]
+- **Proposed Research Title:** Human-in-the-Loop Oversight for Multi-Agent AI Systems[TBC]
 - **GitHub Repository Link:** https://github.com/dylan-teehan-skc/MSc-Research-Notebook-Teehan.git
 
 ------------------------------------------------------------------------
@@ -13,9 +13,10 @@ Use this section to map out how your project evolves over the block. Whenever yo
 
 ### Current Working Research Question(s)
 
-> *Last Updated: 13/08/2026*
+> *Last Updated: 17/08/2026*
 
-To what extent can lightweight predictive reward models filter automatically generated multi-agent topologies to reduce computational costs without degrading final task performance? [TBD]
+[TBD]
+
 
 ### The Pivot Log
 
@@ -24,6 +25,7 @@ Document any major changes in direction here. (e.g., *"Switched from quantitativ
 | Date | Previous Direction | New Direction | Reason for Pivot / Academic Justification |
 |:-----------------|:-----------------|:-----------------|:-----------------|
 | 19/07/2026 | Broad exploration of AI Agentic Systems and Self-Optimising Agent Workflows without a defined problem statement. | Evaluating the use of lightweight predictive reward models to filter and prune automatically discovered multi-agent workflow topologies. | Literature screening (specifically Gao et al, 2026) revealed that AI agent architecture outperfroms humans, but  the main bottleneck in this area is the computational overhead and API costs. Finding a method to mitigate or remove this bottleneck is pivotal; therefore, my topic will focus specifically on early stage predictive filtering to reduce computational overhead when agents autonomously build their own runtime architectures. |
+| 13/08/2026 | Evaluating lightweight predictive reward models to filter and prune automatically discovered multi-agent workflow topologies -> reducing computational overhead. | Human-in-the-loop oversight for multi-agent AI systems | Agentic Predictor paper already does the reward model for workflow optimisation which I planned and i've seen alot of articles and videos online about the new EU act which sparked my interest
 
 ------------------------------------------------------------------------
 
@@ -70,7 +72,7 @@ In line with academic integrity policies, any use of digital tools (AI search en
 
 | Date | Tool Used (e.g., ChatGPT, Elicit, Claude) | Task Performed (e.g., Literature search, refining a sentence, brainstorming variables) | The Exact Prompt or Input Query Used | How you critically evaluated/modified the output before using it |
 |:--------------|:--------------|:--------------|:--------------|:--------------|
-|  |  |  |  |  |
+| 13/08/2026 | Claude | Literature Search for Pivot | "find me consulting website pwc and cap gemini free whitepapers highlighting disruptions in markets" then "give me papers more targeted towards ai and multi agent systems" | Several links it first returned were landing pages, dead or gated. Noted capgemini's two headline trust stats - 27% vs 22% are internally inconsistent, read abstract, checked dates and authors before actually going ahead and reading the papers |
 
 ------------------------------------------------------------------------
 
@@ -172,7 +174,8 @@ Update this section at the end of *every* week. Keep reflections concise, focusi
 - **Key Insights / Discoveries:**
   - Check literature more indepth before converging on a specfic topic 
   - AI regulations are being imposed at a rapid rate, AI Transparency is becoming important especially inside the EU - this could pose an interesting pivot of topic for me
-  - The EU Act which im referencing states that "High-risk AI systems shall be designed and developed in such a way, including with appropriate human-machine interface tools, that they can be effectively overseen by natural persons during the period in which they are in use."
+  - The EU Act which im referencing states that "High-risk AI systems shall be designed and developed in such a way, including with appropriate human-machine interface tools, that they can be effectively overseen by natural persons during the period in which they are in use"
+  - Free whitepapers by consulting companies are really useful for seeing new disruptions in markets, they spend lots of money to do the research and I can easily access it easily for free
 - **Obstacles Encountered & How You Overcame Them:**
   - Kept landing on topics that were already covered / papers existed from others who already rersearched them.
 - **Plan for Next Week:**
