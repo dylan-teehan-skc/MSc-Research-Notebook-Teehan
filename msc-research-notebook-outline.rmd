@@ -2,7 +2,7 @@
 
 - **Student Name:** Dylan Teehan
 - **Student ID:** 23365498
-- **Proposed Research Title:** Human-in-the-Loop Oversight for Multi-Agent AI Systems[TBC]
+- **Proposed Research Title:** Knowing When to Ask: Human Escalation in Multi-Agent AI Systems [TBC]
 - **GitHub Repository Link:** https://github.com/dylan-teehan-skc/MSc-Research-Notebook-Teehan.git
 
 ------------------------------------------------------------------------
@@ -15,8 +15,7 @@ Use this section to map out how your project evolves over the block. Whenever yo
 
 > *Last Updated: 17/08/2026*
 
-[TBD]
-
+How can human oversight in multi-agent AI systems be calibrated to the risk of individual agent actions, such that high-risk actions receive meaningful human review without overwhelming the operator with low-risk escalations?
 
 ### The Pivot Log
 
