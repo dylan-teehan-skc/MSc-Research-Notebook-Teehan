@@ -24,7 +24,7 @@ Document any major changes in direction here. (e.g., *"Switched from quantitativ
 | Date | Previous Direction | New Direction | Reason for Pivot / Academic Justification |
 |:-----------------|:-----------------|:-----------------|:-----------------|
 | 19/07/2026 | Broad exploration of AI Agentic Systems and Self-Optimising Agent Workflows without a defined problem statement. | Evaluating the use of lightweight predictive reward models to filter and prune automatically discovered multi-agent workflow topologies. | Literature screening (specifically Gao et al, 2026) revealed that AI agent architecture outperfroms humans, but  the main bottleneck in this area is the computational overhead and API costs. Finding a method to mitigate or remove this bottleneck is pivotal; therefore, my topic will focus specifically on early stage predictive filtering to reduce computational overhead when agents autonomously build their own runtime architectures. |
-| 13/08/2026 | Evaluating lightweight predictive reward models to filter and prune automatically discovered multi-agent workflow topologies -> reducing computational overhead. | Human-in-the-loop oversight for multi-agent AI systems | Agentic Predictor paper already does the reward model for workflow optimisation which I planned and i've seen alot of articles and videos online about the new EU act which sparked my interest
+| 13/08/2026 | Evaluating lightweight predictive reward models to filter and prune automatically discovered multi-agent workflow topologies -> reducing computational overhead. | distributing human oversight for multi-agent AI systems effectively | Agentic Predictor paper already does the reward model for workflow optimisation which I planned and i've seen alot of articles and videos online about the new EU act which sparked my interest |
 
 ------------------------------------------------------------------------
 
@@ -161,6 +161,8 @@ Update this section at the end of *every* week. Keep reflections concise, focusi
   - Start looking into actual lightweight reward models. 
   
 ### Week 05: Focus Area - Research Integrity Training
+
+- **Activities Completed:**
   - Completed the UL Research Integrity training via Epigeum
   - Completed all 8 modules of research integrity core and 4 of specialist
   - Grabbed a variety of papers that I want to review in the upcoming weeks
@@ -171,7 +173,9 @@ Update this section at the end of *every* week. Keep reflections concise, focusi
 - **Plan for Next Week:**
    - more review of literature and creation of initial template / introduction
 
-## Week 06: Testing how my topic compares to recent literature
+### Week 06: Focus Area - Testing how my topic compares to recent literature
+
+- **Activities Completed:**
   - Read "Agentic Predictor" paper, it closely overlaps with my research question and does alot of the things I was planning to do
   - Explored different pivots which I could make to differ from this paper - even looked towards completely different domains
   - Searched online for recent problems / things that havent been solved yet within this space, trying to keep it related to my RQ which I started with
@@ -186,6 +190,23 @@ Update this section at the end of *every* week. Keep reflections concise, focusi
 - **Plan for Next Week:**
   - More research in EU AI Acts
   - Start writing introduction / lit review from template
+
+### Week 07: Focus Area - Settling on a direction
+
+- **Activities Completed:**
+  - Read Article 14 of the EU AI Act in full
+  - Settled on the direction I want to take - risk-calibrated distribution of human oversight, so a human can effectively oversee a multi-agent system without having to review everything it does
+  - Set up LaTeX locally so the pdf is pushed with the .tex file 
+  - Started the IEEE conference paper, began writing the introduction and refined new RQ
+- **Key Insights / Discoveries:**
+  - Reading agent predictor in full was useful, in their further research they reccomend to look into human in the loop within these systems so helped me to pivot
+  - Article 14 never actually mentions agents at all. It frames oversight around the system as a single entity a person can oversee
+- **Obstacles Encountered & How You Overcame Them:**
+  - Dealing with the issue of what you have planned to do already being done, overcame by pivoting to a niche topic that is much more recent and in the news
+- **Plan for Next Week:**
+  - Complete Introduction and Mini lit review in full
+
+### Week 08: Focus Area 
 
 *(Continue adding weekly blocks as the module progresses)*
 
