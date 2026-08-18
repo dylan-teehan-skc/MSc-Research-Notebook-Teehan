@@ -34,13 +34,15 @@ Limerick, Ireland \\
 % Context & Hook
 The use of Autonomous artificial intelligence (AI) agents is becoming increasingly prevalent in deployed production systems where agents can access data, invoke tools and complete actions which have real consequences with minimal human intervention. Increasingly, these agents are being deployed together in a cooperative hierarchy where multiple agents work together to achieve a common goal, often referred to as a multi-agent system (MAS). Although this hierarchy promises efficiency gains, it also introduces challenges in agent coordination, such that a single erroneous action can cascade through downstream agents before any human is aware of it.
 
-Regulators within the European Union (EU) have reacted to the increasing deployment of all high-risk AI systems with the introduction of Article 14 of the EU AI Act, enforceable from the 2nd of August 2026, which mandates such systems are designed to enable effective human oversight throughout their use period. However, Article 14 frames oversight around the high-risk system as a single entity that a human operator can monitor and interrupt as a whole. This framing does not align with the distributed nature of MASs, MASs are often immensely complex, with numerous distinct agents each targeting a different task, where the actions of one agent can have downstream consequences for other agents within the system.
+Regulators within the European Union (EU) have reacted to the increasing deployment of all high-risk AI systems with the introduction of Article 14 of the EU AI Act, enforceable from the 2nd of August 2026, which mandates such systems are designed so that they ``can be effectively overseen by natural persons during the period in which they are in use''. However, Article 14 frames oversight around the high-risk system as a single entity that a human operator can monitor and interrupt as a whole. This framing does not align with the distributed nature of MASs, MASs are often immensely complex, with numerous distinct agents each targeting a different task, where the actions of one agent can have downstream consequences for other agents within the system.
 
 These new regulations pose the question of how human oversight should be applied in complex multi-agent systems, where the sheer volume of individual actions makes uniform human review impractical.
 
-% Literature Context (Mini Lit Review)
+\section{Related Work}
 
+% Mini Lit Review
 
+In practice, the field's response to this requirement has been the human-in-the-loop approval gate, in which risky actions must be escalated to a human to approve or reject. Turan demonstrates the weakness of this arrangement through the comparison of two guards: Guard A escalates five actions a day to its human reviewer; Guard B escalates five hundred. When questioned on which is safer, many people would say Guard B as it has a greater extent of human oversight. The problem in this scenario is the perception you may have of the human reviewer, viewing them as a fixed, reliable oracle, assuming the reviewer critiques and analyses each independent system response with the neccessary due diligence. The truth is, by the hundreth approval the human becomes desensitised, and approval becomes a default response rather than a thought out decision. In contraxst, Guard A's reviewer, with only five escalations, takes deep consideration on each decision. In the end, Guard B recieves more oversight yet presents worse outcomes.
 % Problem Statement & Gap Analysis
 
 
