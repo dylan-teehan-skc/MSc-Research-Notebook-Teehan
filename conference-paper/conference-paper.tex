@@ -25,7 +25,7 @@ Limerick, Ireland \\
 \section{Introduction}
 
 % Context & Hook
-The use of Autonomous artificial intelligence (AI) agents is becoming increasingly prevalent in deployed production systems where agents can access data, invoke tools and complete actions which have real consequences with minimal human intervention. Increasingly, these agents are being deployed together in a cooperative hierarchy where multiple agents work together to achieve a common goal, often referred to as a multi-agent system (MAS). Although this hierarchy promises efficiency gains, it also introduces challenges in agent coordination, such that a single erroneous action can cascade through downstream agents before any human is aware of it.
+The use of Autonomous artificial intelligence (AI) agents is becoming increasingly prevalent in deployed production systems where agents can access data, invoke tools and complete actions which have real consequences with minimal human intervention \cite{adimulam2026}. Increasingly, these agents are being deployed together in a cooperative hierarchy where multiple agents work together to achieve a common goal, often referred to as a multi-agent system (MAS). Although this hierarchy promises efficiency gains, it also introduces challenges in agent coordination, such that a single erroneous action can cascade through downstream agents before any human is aware of it.
 
 Regulators within the European Union (EU) have reacted to the increasing deployment of all high-risk AI systems with the introduction of Article 14 of the EU AI Act, enforceable from the 2nd of August 2026, which mandates that all high-risk AI systems are designed so that they ``can be effectively overseen by natural persons during the period in which they are in use'' \cite{euaiact}.
 However, Article 14 frames oversight around the high-risk system as a single entity that a human operator can monitor and interrupt as a whole. This framing does not align with the distributed nature of MASs, MASs are often immensely complex, with numerous distinct agents each targeting a different task, where the actions of one agent can have downstream consequences for other agents within the system.
@@ -45,6 +45,7 @@ Turan reports realised safety as an inverted-U in the escalation rate: at a revi
 This is not a lone observation. Zhang et al. \cite{zhang2026} notes that existing methods to review risky agent decisions treat human experts as ``static oracles with constant performance'', an assumption which conflicts with cognitive psychology evidence that ``as task engagement accumulates, vigilance declines and accuracy degrades, a phenomenon known as the \textit{vigilance decrement}''. In this paper, Zhang proposes "the FALCON framework" which makes each escalation decision taking into account how many decisions the reviewer has already handled, using fatigue curves drawn from psychological research to scale the threshold of escalations as the human tires rather than applying each threshold uniformly.
 
 A separate line of work attacks the problem from the opposite direction, filtering risk before it ever gets escalated to the reviewer. Shi et al. \cite{shi2026} proposes SAIGuard, which models a multi-agent system as an interaction graph and simulates how an incoming message would propagate before it is delivered, intercepting risks that would otherwise ``spread across agents and trigger system-wide failures''. Such systems operate without human involvement and showcase an intricate way in which the volume of human oversight required can be minimised.
+
 % Problem Statement \& Gap Analysis
 
 Wang et al. \cite{wang2026} present a systematic analysis of 59 academic papers, 21 production agent systems and 26 security plugins. Throughout this review Wang highlights that the three most widely deployed human-centric security mechanisms are the following: policy specification, runtime approval, and scope configuration. He states that "current human participation mechanisms are far from satisfactory", suffering from a trade-off between vigilance decrement and security guarantees. Notably, not one of the 21 deployed production systems they examined trust a model alone to judge whether an action is safe.
@@ -59,9 +60,13 @@ It tracks how much the reviewer has already handled and tightens its threshold a
 
 This work differs from existing approaches in addressing human oversight across a system of many agents sharing one reviewer, rather than a single decision stream, a setting Article 14 will require to be addressed from August 2026 onwards within the EU.
 
+Existing evaluations measure the cost of oversight in units which scale freely, counting either computation or the number of escalations. We instead model reviewer attention as a finite resource shared across agents. We evaluate the middleware against two baselines: escalating every action and applying independent risk thresholds to each agent. As the number of concurrent agents increases, we measure both the proportion of dangerous actions that are executed and the review burden placed on the human reviewer. Considering both metrics is essential, as reducing reviewer burden may come at the cost of increased risk, while improving safety may require an impractical level of human oversight.
 % Paper Roadmap
 
 \begin{thebibliography}{00}
+
+\bibitem{adimulam2026}
+A. Adimulam, R. Gupta, and S. Kumar, ``The orchestration of multi-agent systems: Architectures, protocols, and enterprise adoption,'' arXiv preprint arXiv:2601.13671, 2026.
 
 \bibitem{euaiact}
 Regulation (EU) 2024/1689 of the European Parliament and of the Council laying down harmonised rules on artificial intelligence (Artificial Intelligence Act), Art. 14, Off. J. Eur. Union, L 2024/1689, Jul. 12, 2024. [Online]. Available: \url{https://eur-lex.europa.eu/eli/reg/2024/1689/oj}
