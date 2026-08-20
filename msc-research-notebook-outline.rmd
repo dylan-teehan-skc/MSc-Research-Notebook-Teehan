@@ -223,7 +223,22 @@ Update this section at the end of *every* week. Keep reflections concise, focusi
 - **Plan for Next Week:**
   - Complete Introduction and Mini lit review in full
 
-### Week 08: Focus Area 
+### Week 08: Focus Area - Finishing intro and lit review
+
+- **Activities Completed:**
+  - Finished the introduction in full, all the five parts the brief asks for 
+  - Chased the vigilance decrement claim back to its primary source instead of citing FALCON's version of it
+  - Settled on the project architecture - two layer middleware, one layer filtering at source and one allocating what is left to a reviewer
+  - Worked out how I will evaluate it by looking at how Turan, FALCON and DeCCaF papers
+- **Key Insights / Discoveries:**
+  -  Nobody allocates a finite reviewer across many agents, which is where my contribution sits
+  - Wang's numbers were the strongest thing I found for the gap. Every one of the 21 deployed systems they looked at keeps a human in the loop, while the fully automated approaches academia favours have zero production adoption
+  - Found the terminology "vigilance decrement" which is very useful
+- **Obstacles Encountered & How You Overcame Them:**
+  - Overrunning the two page limit, cut down on sections mentioned
+  - Hard to design an architecture without running a small scale test to think more
+- **Plan for Next Week:**
+  - TBD....
 
 *(Continue adding weekly blocks as the module progresses)*
 
