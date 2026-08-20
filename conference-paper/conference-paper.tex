@@ -33,12 +33,20 @@ These new regulations pose the question of how human oversight should be applied
 
 % Mini Lit Review
 
-The standard practice is the human-in-the-loop approval gate, in which risky actions are escalated to a human to approve or reject. Turan \cite{turan2026} demonstrates the weakness of this arrangement through the comparison of two guards: Guard A escalates five actions a day to its human reviewer; Guard B escalates five hundred. When questioned on which is safer, many people would say Guard B as it has a greater extent of human oversight.
-The problem in this scenario is the perception of the human reviewer as "a fixed, reliable oracle" \cite{turan2026}, assuming the reviewer critiques and analyses each escalated action with the necessary due diligence. 
-In reality, by the hundredth approval the human becomes desensitised, and approval becomes a default response rather than a careful decision. In contrast, Guard A's reviewer, with only five escalations, gives deep consideration to each decision. In the end, Guard B receives more human oversight yet presents worse outcomes.
+The standard practice is the human-in-the-loop approval gate, in which risky actions are escalated to a human to approve or reject. Turan \cite{turan2026} demonstrates the weakness of this arrangement through the comparison of two guards: Guard A escalates five actions a day to its human reviewer; Guard B escalates five hundred. When questioned on which is safer, many people would say Guard B, as it has a greater extent of human oversight.
+The problem in this scenario is the perception of the human reviewer as ``a fixed, reliable oracle'' \cite{turan2026}, assuming the reviewer critiques and analyses each escalated action with the necessary due diligence. 
+
+In reality, by the hundredth approval, the human becomes desensitised and approval becomes a default response rather than a careful decision. In contrast, Guard A's reviewer, with only five escalations, gives deep consideration to each decision. In the end, Guard B receives more human oversight yet presents worse outcomes. 
+
+Turan reports realised safety as an inverted-U in the escalation rate: at a reviewer capacity of twenty five reviews, escalating every action allowed 57\% of dangerous actions to execute, against 42\% when only the highest risk two thirds of actions were escalated.
+
+This is not an isolated observation. Zhang et al. \cite{zhang2026} notes that existing methods to review risky agent decisions treat human experts as ``static oracles with constant performance'', an assumption which conflicts with cognitive psychology evidence that ``as task engagement accumulates, vigilance declines and accuracy degrades, a phenomenon known as the vigilance decrement''. In this paper, Zhang proposes "the FALCON framework" which makes each escalation decision taking into account how many decisions the reviewer has already handled, using fatigue curves drawn from psychological research to scale the threshold of escalations as the human tires rather than applying each threshold uniformly.
+
+
 % Problem Statement & Gap Analysis
 
-
+Wang et al. present a systematic analysis of 59 academic papers, 21 production agent systems and 26 security plugins. Throughout this review Wang highlights that the three most widely deployed human-centric security mechanisms are the following: policy specification, runtime approval, and scope configuration. He states that "current human participation mechanisms are
+far from satisfactory", suffering from a 
 % Proposed Contribution
 
 
@@ -48,6 +56,9 @@ In reality, by the hundredth approval the human becomes desensitised, and approv
 
 \bibitem{turan2026}
 E. Turan, ``Oversight has a capacity: Calibrating agent guards to a subjective, fatiguing human,'' arXiv preprint arXiv:2606.08919, 2026.
+
+\bibitem{zhang2026}
+Z. Zhang, C. C. Nguyen, D. Rosewarne, K. Wells, and G. Carneiro, ``Fatigue-aware learning to defer via constrained optimisation,'' arXiv preprint arXiv:2604.00904, 2026.
 
 \end{thebibliography}
 

@@ -13,7 +13,7 @@ Use this section to map out how your project evolves over the block. Whenever yo
 
 ### Current Working Research Question(s)
 
-> *Last Updated: 17/08/2026*
+> *Last Updated: 20/08/2026*
 
 How can human oversight in multi-agent AI systems be calibrated to the risk of individual agent actions, such that high-risk actions receive meaningful human review without overwhelming the operator with low-risk escalations?
 
@@ -57,8 +57,6 @@ Do not just copy and paste citations. For every core paper that shapes your fina
 - This paper highlights a key problem, if a system has 2 different guards - Guard A, requires 5 human escalations a day; whereas Guard B requires 500 escalations a day, which would you presume is safer. Many would say Guard B and it has more human oversight than Guard A. Yet this answer
   treats the human as a fixed reliable oracle. But the human isnt fixed, by the 300th approval the human is not fixed, they are primed to continue clicking approve. I've seen this problem within those who "Vibe Code", initially the human starts meticulouslly checking every details and code smell but after 
   a period of time the human is fatigued and they just presume the AI is correct. I've fell into this pit in past residencies, hence this paper really resignated with me. This paper adresses this problem and the tradeoffs between escalting everything vs being very selective with what you escalate.
-- **Limitations/Weaknesses Identified:**
-- **Direct Connection to *Your* Project:**
 
 ### FALCON: Fatigue-Aware Learning to Defer / Zhang et al. 2026
 
