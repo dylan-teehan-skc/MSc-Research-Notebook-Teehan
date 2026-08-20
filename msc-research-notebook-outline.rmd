@@ -76,6 +76,14 @@ Do not just copy and paste citations. For every core paper that shapes your fina
 - The 162 and 50 arent findings, they are expert witnesses arguing in court. 
 - Excluded. Using it would have meant passing off courtroom testimony as an empirical finding
 
+### The Vigilance Decrement: Its First 75 Years / Klein and Feltmate 2025 - useful but didnt make the paper
+
+- R. M. Klein and B. B. T. Feltmate, "The vigilance decrement: Its first 75 years," Frontiers in Cognition, vol. 4, art. 1632885, 2025.
+- After the Berlin problem I went looking for a proper source on the vigilance decrement rather than relying on FALCON's description of it.
+- Its a review of 75 years of research on Vigilance Decrement, mainly looking at radiology and air traffic control.
+- The most interesting bit was that Mackworth found breaks and also feedback could reduce the decrement, but telling people to be more attentive had no effect. 
+- Didnt make it into the paper. I only have two pages and FALCON paper already carries the fatigue argument.
+
 *(Duplicate this block as you discover new literature throughout the course)*
 
 ------------------------------------------------------------------------
