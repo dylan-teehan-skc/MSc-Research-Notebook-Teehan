@@ -1,4 +1,4 @@
-# LaTeX auxiliary/build files
+# LaTeX build files
 *.aux
 *.bbl
 *.blg
@@ -25,7 +25,6 @@
 *.bcf
 *.run.xml
 
-# macOS
 .DS_Store
 
 /papers

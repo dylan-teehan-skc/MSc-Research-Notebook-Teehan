@@ -44,7 +44,7 @@ Do not just copy and paste citations. For every core paper that shapes your fina
 
 ### Agentic Predictor
 
-- P. Trirat, W. Jeong, and S. J. Hwang, "Agentic Predictor: Performance Prediction for Agentic Workflows via Multi-View Encoding," arXiv preprint arXiv:2505.19764, 2025.
+- P. Trirat, W. Jeong, and S. J. Hwang, "Agentic predictor: Performance prediction for agentic workflows via multi-view encoding," in Proc. Int. Conf. Learn. Represent. (ICLR), 2026.
 - This is the paper I flagged in my Week 06 log as overlapping heavily with my original RQ. I read it in full to confirm exactly how much it overlaps and whether there was still a genuine gap left for me, rather than just excluding it on the abstract alone.
 - A lightweight predictor that estimates whether a candidate multi-agent workflow will succeed on a task without executing it, replacing costly LLM trial and error evaluation. 
 - The predictor only outputs a binary pass/fail signal, so it can't capture more nuanced workflow quality.
@@ -60,13 +60,24 @@ Do not just copy and paste citations. For every core paper that shapes your fina
 - **Limitations/Weaknesses Identified:**
 - **Direct Connection to *Your* Project:**
 
-### [Paper 3 Short Title / Author Year]
+### FALCON: Fatigue-Aware Learning to Defer / Zhang et al. 2026
 
-- **Full IEEE/APA Citation:**
-- **Why did you select this paper?**
-- **Key Findings & Methodology:**
-- **Limitations/Weaknesses Identified:**
-- **Direct Connection to *Your* Project:**
+- Z. Zhang, C. C. Nguyen, D. Rosewarne, K. Wells, and G. Carneiro, "Fatigue-aware learning to defer via constrained optimisation," arXiv preprint arXiv:2604.00904, 2026.
+- Turan names FALCON as where the fatiguing reviewer idea came from, so I went back to the source.
+- The area is called "learning to defer", which just means teaching a system when to answer itself and when to hand the decision to a person. The problem is that nearly all of this work assumes the person is equally sharp on their first decision and their five hundredth, which obviously isnt true.
+- FALCON fixes that by tracking how much the person has already done. They call it a "Constrained Markov Decision Process" but in practice it means the system remembers the running workload and factors that in when deciding whether to bother the human again
+- It beats the models that assume a fixed human no matter how often it defers.
+- Its still one person handling one queue of decisions.
+- Most useful thing is the terminology. What I had been calling fatigue is actually called the "vigilance decrement" in human factors research, which is the drop in accuracy people get when doing the same checking task over and over.
+
+### Berlin 2000 - excluded after reading it
+
+- L. Berlin, "Liability of interpreting too many radiographs," AJR Am. J. Roentgenol., vol. 175, no. 1, pp. 17-22, Jul. 2000.
+- FALCON cites this for a striking claim I wanted for my introduction, a radiologist who missed a cancer after reading 162 cases in one day when the normal workload is around 50. Turan's fatigue result is only simulated, so a real case would have strengthened my argument.
+- the claim I wanted to make from Falcon was not a study, its a case report in AJR's "Malpractice Issues in Radiology" column about one lawsuit that settled out of court for $1 million.
+- The 162 and 50 arent findings, they are expert witnesses arguing in court. 
+- Excluded. Using it would have meant passing off courtroom testimony as an empirical finding
+
 *(Duplicate this block as you discover new literature throughout the course)*
 
 ------------------------------------------------------------------------

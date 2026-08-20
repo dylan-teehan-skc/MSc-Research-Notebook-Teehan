@@ -8,6 +8,7 @@
 \usepackage{xcolor}
 \def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
     T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+\usepackage[hidelinks]{hyperref}
 \begin{document}
 
 \title{Knowing When to Ask: Human Escalation in Multi-Agent AI Systems}
@@ -21,28 +22,20 @@ Limerick, Ireland \\
 
 \maketitle
 
-\begin{abstract}
-
-\end{abstract}
-
-\begin{IEEEkeywords}
-
-\end{IEEEkeywords}
-
 \section{Introduction}
 
 % Context & Hook
 The use of Autonomous artificial intelligence (AI) agents is becoming increasingly prevalent in deployed production systems where agents can access data, invoke tools and complete actions which have real consequences with minimal human intervention. Increasingly, these agents are being deployed together in a cooperative hierarchy where multiple agents work together to achieve a common goal, often referred to as a multi-agent system (MAS). Although this hierarchy promises efficiency gains, it also introduces challenges in agent coordination, such that a single erroneous action can cascade through downstream agents before any human is aware of it.
 
-Regulators within the European Union (EU) have reacted to the increasing deployment of all high-risk AI systems with the introduction of Article 14 of the EU AI Act, enforceable from the 2nd of August 2026, which mandates such systems are designed so that they ``can be effectively overseen by natural persons during the period in which they are in use''. However, Article 14 frames oversight around the high-risk system as a single entity that a human operator can monitor and interrupt as a whole. This framing does not align with the distributed nature of MASs, MASs are often immensely complex, with numerous distinct agents each targeting a different task, where the actions of one agent can have downstream consequences for other agents within the system.
-
+Regulators within the European Union (EU) have reacted to the increasing deployment of all high-risk AI systems with the introduction of Article 14 of the EU AI Act, enforceable from the 2nd of August 2026, which mandates that all high-risk AI systems are designed so that they ``can be effectively overseen by natural persons during the period in which they are in use''. 
+However, Article 14 frames oversight around the high-risk system as a single entity that a human operator can monitor and interrupt as a whole. This framing does not align with the distributed nature of MASs, MASs are often immensely complex, with numerous distinct agents each targeting a different task, where the actions of one agent can have downstream consequences for other agents within the system.
 These new regulations pose the question of how human oversight should be applied in complex multi-agent systems, where the sheer volume of individual actions makes uniform human review impractical.
-
-\section{Related Work}
 
 % Mini Lit Review
 
-In practice, the field's response to this requirement has been the human-in-the-loop approval gate, in which risky actions must be escalated to a human to approve or reject. Turan demonstrates the weakness of this arrangement through the comparison of two guards: Guard A escalates five actions a day to its human reviewer; Guard B escalates five hundred. When questioned on which is safer, many people would say Guard B as it has a greater extent of human oversight. The problem in this scenario is the perception you may have of the human reviewer, viewing them as a fixed, reliable oracle, assuming the reviewer critiques and analyses each independent system response with the neccessary due diligence. The truth is, by the hundreth approval the human becomes desensitised, and approval becomes a default response rather than a thought out decision. In contraxst, Guard A's reviewer, with only five escalations, takes deep consideration on each decision. In the end, Guard B recieves more oversight yet presents worse outcomes.
+The standard practice is the human-in-the-loop approval gate, in which risky actions are escalated to a human to approve or reject. Turan \cite{turan2026} demonstrates the weakness of this arrangement through the comparison of two guards: Guard A escalates five actions a day to its human reviewer; Guard B escalates five hundred. When questioned on which is safer, many people would say Guard B as it has a greater extent of human oversight.
+The problem in this scenario is the perception of the human reviewer as "a fixed, reliable oracle" \cite{turan2026}, assuming the reviewer critiques and analyses each escalated action with the necessary due diligence. 
+In reality, by the hundredth approval the human becomes desensitised, and approval becomes a default response rather than a careful decision. In contrast, Guard A's reviewer, with only five escalations, gives deep consideration to each decision. In the end, Guard B receives more human oversight yet presents worse outcomes.
 % Problem Statement & Gap Analysis
 
 
@@ -51,8 +44,11 @@ In practice, the field's response to this requirement has been the human-in-the-
 
 % Paper Roadmap
 
-% \begin{thebibliography}{00}
-% \bibitem{key}
-% \end{thebibliography}
+\begin{thebibliography}{00}
+
+\bibitem{turan2026}
+E. Turan, ``Oversight has a capacity: Calibrating agent guards to a subjective, fatiguing human,'' arXiv preprint arXiv:2606.08919, 2026.
+
+\end{thebibliography}
 
 \end{document}
