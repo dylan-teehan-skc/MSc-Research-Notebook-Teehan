@@ -32,7 +32,7 @@ Document any major changes in direction here. (e.g., *"Switched from quantitativ
 
 Do not just copy and paste citations. For every core paper that shapes your final Introduction, document your active reading process here. Also note papers that looked promising but you decided, on review, to exclude them. Note reasons for exclusion.
 
-### Survey of Self-Evolving Agents / Gao et al. 2026
+### Survey of Self-Evolving Agents
 
 - H. Gao et al., "A Survey of Self-Evolving Agents: What, When, How, and Where to Evolve on the Path to Artificial Super Intelligence," Transactions on Machine Learning Research, 2026.
 - This paper was selected as it covers a variety of papers, dicsussing each papers strengths and weaknesses. While previous surveys cover LLM agents generally, they often treat adaptation as a secondary feature. This paper provides the first unified taxonomy specifically dedicated to self-evolving agents.
@@ -58,7 +58,7 @@ Do not just copy and paste citations. For every core paper that shapes your fina
   treats the human as a fixed reliable oracle. But the human isnt fixed, by the 300th approval the human is not fixed, they are primed to continue clicking approve. I've seen this problem within those who "Vibe Code", initially the human starts meticulouslly checking every details and code smell but after 
   a period of time the human is fatigued and they just presume the AI is correct. I've fell into this pit in past residencies, hence this paper really resignated with me. This paper adresses this problem and the tradeoffs between escalting everything vs being very selective with what you escalate.
 
-### FALCON: Fatigue-Aware Learning to Defer / Zhang et al. 2026
+### FALCON: Fatigue-Aware Learning to Defer
 
 - Z. Zhang, C. C. Nguyen, D. Rosewarne, K. Wells, and G. Carneiro, "Fatigue-aware learning to defer via constrained optimisation," arXiv preprint arXiv:2604.00904, 2026.
 - Turan names FALCON as where the fatiguing reviewer idea came from, so I went back to the source.
@@ -68,7 +68,7 @@ Do not just copy and paste citations. For every core paper that shapes your fina
 - Its still one person handling one queue of decisions.
 - Most useful thing is the terminology. What I had been calling fatigue is actually called the "vigilance decrement" in human factors research, which is the drop in accuracy people get when doing the same checking task over and over.
 
-### Berlin 2000 - excluded after reading it
+### Berlin 2000 - excluded
 
 - L. Berlin, "Liability of interpreting too many radiographs," AJR Am. J. Roentgenol., vol. 175, no. 1, pp. 17-22, Jul. 2000.
 - FALCON cites this for a striking claim I wanted for my introduction, a radiologist who missed a cancer after reading 162 cases in one day when the normal workload is around 50. Turan's fatigue result is only simulated, so a real case would have strengthened my argument.
@@ -76,13 +76,38 @@ Do not just copy and paste citations. For every core paper that shapes your fina
 - The 162 and 50 arent findings, they are expert witnesses arguing in court. 
 - Excluded. Using it would have meant passing off courtroom testimony as an empirical finding
 
-### The Vigilance Decrement: Its First 75 Years / Klein and Feltmate 2025 - useful but didnt make the paper
+### The Vigilance Decrement- useful but excluded as it wasn't related to AI in any manner, also contradictatory in some ways
 
 - R. M. Klein and B. B. T. Feltmate, "The vigilance decrement: Its first 75 years," Frontiers in Cognition, vol. 4, art. 1632885, 2025.
 - After the Berlin problem I went looking for a proper source on the vigilance decrement rather than relying on FALCON's description of it.
 - Its a review of 75 years of research on Vigilance Decrement, mainly looking at radiology and air traffic control.
 - The most interesting bit was that Mackworth found breaks and also feedback could reduce the decrement, but telling people to be more attentive had no effect. 
 - Didnt make it into the paper. I only have two pages and FALCON paper already carries the fatigue argument.
+
+### Why Do Multi-Agent LLM Systems Fail?
+
+- M. Cemri et al., "Why do multi-agent LLM systems fail?," in Proc. 39th Conf. Neural Inf. Process. Syst. (NeurIPS), Datasets and Benchmarks Track, 2025.
+- My whole paper is about multi-agent systems but everything I had read up to this point was single agent. I needed something that actually shows multi-agent systems fail differently.
+- They collected 1642 recorded runs across seven different multi-agent frameworks and had experts label what went wrong in each. Failure rates were between 41% and 86.7%.
+- The strongest thing is the argument that better models will not fix this. They say the fault is organisational and how the agents are structured
+
+### SAIGuard 
+
+- R. Shi et al., "SAIGuard: Communication-state simulation for proactive defense of LLM multi-agent systems," arXiv preprint arXiv:2606.12474, 2026.
+- I wanted something to use as a basaline to show how systems perform without humans in the loop
+- SAIGuard treats the multi-agent system as a graph of agents talking to each other. Before a message is delivered it simulates what would happen if it was, and if that looks dangerous it cleans up or rewrites the message rather than delivering it.
+- This stops the problem before it happens rather than being reactive
+- Links to my Layer 1, where I stop the problem at the source 
+
+### Reframing LLM Agent Security as an Agent-Human Interaction Problem
+
+- P. Wang, Y. Li, and Y. Tian, "Reframing LLM agent security as an agent-human interaction problem," arXiv preprint arXiv:2605.24309, 2026.
+- This is the one that turned my gap from something I was asserting into something with actual evidence behind it.
+- They went through 59 academic papers, 21 real deployed agent systems and 26 security plugins and compared what industry actually uses against what academia studies.
+- Every single one of the 21 deployed systems keeps a human in the security loop, none of them trust the model on its own to decide if an action is safe.
+- Their point is the problem isnt too little human involvement, its that ”current human participation mechanisms are far from satisfactory”
+- Its a preprint which is the main issue
+
 
 *(Duplicate this block as you discover new literature throughout the course)*
 
