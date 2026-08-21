@@ -51,9 +51,10 @@ A separate line of work attacks the problem from the opposite direction, filteri
 % Problem Statement \& Gap Analysis
 
 Wang et al. \cite{wang2026} present a systematic analysis of 59 academic papers, 21 production agent systems and 26 security plugins. Throughout this review Wang highlights that the three most widely deployed human-centric security mechanisms are the following: policy specification, runtime approval, and scope configuration. He states that "current human participation mechanisms are far from satisfactory", suffering from a trade-off between vigilance decrement and security guarantees. Notably, not one of the 21 deployed production systems they examined trust a model alone to judge whether an action is safe.
+
 The application of human review to single agent AI systems is well documented \cite{madras2018,turan2026,zhang2026}, yet the nature of multi-agent systems compounds the problem. Existing human-centric methods assume a single reviewer and a single stream of decisions, neither address the case of one reviewer overseeing a faculty of AI agents. For high risk AI systems comprised of many agents, the question of how they should be effectively overseen by ``natural persons'' is now open.
 
-Article 14 offers little guidance on how this should be achieved. It requires oversight measures ``commensurate with the risks, level of autonomy and context of use'' of the system, and that overseers remain aware of ``the possible tendency of automatically relying or over-relying on the output'' \cite{euaiact}. The first implies oversight should be concentrated where risk is greatest, but specifies no mechanism. The second names precisely the failure Turan demonstrates, without saying how to prevent it.
+Article 14 offers little guidance on how this should be achieved. It requires oversight measures ``commensurate with the risks, level of autonomy and context of use'' of the system, and that overseers remain aware of ``the possible tendency of automatically relying or over-relying on the output'' \cite{euaiact}. The first implies oversight should be concentrated where risk is greatest, but specifies no mechanism. The second names precisely the failure Turan \cite{turan2026} demonstrates, without saying how to prevent it.
 
 % Proposed Contribution
 
