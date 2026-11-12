@@ -2,7 +2,7 @@
 
 - **Student Name:** Dylan Teehan
 - **Student ID:** 23365498
-- **Proposed Research Title:** Knowing When to Ask: Human Escalation in Multi-Agent AI Systems [TBC]
+- **Proposed Research Title:** Predicting Individual Failure Attribution in Multi-Agent Systems [TBC]
 - **GitHub Repository Link:** https://github.com/dylan-teehan-skc/MSc-Research-Notebook-Teehan.git
 
 ------------------------------------------------------------------------
@@ -109,6 +109,11 @@ Do not just copy and paste citations. For every core paper that shapes your fina
 - Their point is the problem isnt too little human involvement, its that ”current human participation mechanisms are far from satisfactory”
 - Its a preprint which is the main issue
 
+### Which Agent Causes Task Failures and When? On Automated Failure Attribution of LLM Multi-Agent Systems
+
+- 
+-
+-
 
 *(Duplicate this block as you discover new literature throughout the course)*
 
