@@ -25,6 +25,7 @@ Document any major changes in direction here. (e.g., *"Switched from quantitativ
 |:-----------------|:-----------------|:-----------------|:-----------------|
 | 19/07/2026 | Broad exploration of AI Agentic Systems and Self-Optimising Agent Workflows without a defined problem statement. | Evaluating the use of lightweight predictive reward models to filter and prune automatically discovered multi-agent workflow topologies. | Literature screening (specifically Gao et al, 2026) revealed that AI agent architecture outperfroms humans, but  the main bottleneck in this area is the computational overhead and API costs. Finding a method to mitigate or remove this bottleneck is pivotal; therefore, my topic will focus specifically on early stage predictive filtering to reduce computational overhead when agents autonomously build their own runtime architectures. |
 | 13/08/2026 | Evaluating lightweight predictive reward models to filter and prune automatically discovered multi-agent workflow topologies -> reducing computational overhead. | distributing human oversight for multi-agent AI systems effectively | Agentic Predictor paper already does the reward model for workflow optimisation which I planned and i've seen alot of articles and videos online about the new EU act which sparked my interest |
+| 12/11/2026 | Distributing human oversight for multi-agent AI systems effectively | Failure attribution in multi-agent AI systems: when an agentic workflow fails, identifying what caused the failure and the individual agent responsible. Working topic: how well cheaper LLM-based attributions (an LLM judge analysing execution traces) agree with more expensive counterfactual approaches (agent-level interventions and workflow replays), and whether we can predict when the cheaper attributions can be trusted | 
 
 ------------------------------------------------------------------------
 
@@ -127,7 +128,7 @@ In line with academic integrity policies, any use of digital tools (AI search en
 
 Update this section at the end of *every* week. Keep reflections concise, focusing on **actions taken**, **obstacles hit**, and **next steps**.
 
-### Week 01: Focus Area - Topic Selection and Re-Review of FYP
+### 06/07/2026: Focus Area - Topic Selection and Re-Review of FYP
 
 - **Activities Completed:**
   - Re-reviewed my FYP and related areas (to get some inspiration for my thesis topic)
@@ -149,7 +150,7 @@ Update this section at the end of *every* week. Keep reflections concise, focusi
   - Review literature in the Agentic AI System area.
   - Chose research methods, using the knowledge learned from the asigned literature.
 
-### Week 02: Focus Area - Research in order to refine the research question and thesis topic.
+### 13/07/2026: Focus Area - Research in order to refine the research question and thesis topic.
 
 - **Activities Completed:**
   - Sent email asking for supervision
@@ -171,7 +172,7 @@ Update this section at the end of *every* week. Keep reflections concise, focusi
 - **Plan for Next Week:**
  - continue to read papers and begin creation of research presentation
 
-### Week 03: Focus Area - Creation of research presentation and refinement of research topic
+### 19/07/2026: Focus Area - Creation of research presentation and refinement of research topic
 - **Activities Completed:**
  - Continuation of review of literature 
  - Initial creation of presentation slides, to be refined over the next week
@@ -183,7 +184,7 @@ Update this section at the end of *every* week. Keep reflections concise, focusi
  - Research presentation creation
  - More reviwing of literature 
 
-### Week 04: Focus Area - Building the Research Pitch and Backing Up the Literature
+### 23/07/2026: Focus Area - Building the Research Pitch and Backing Up the Literature
 
 - **Activities Completed:**
   - Built the slides and script for the research proposal pitch video.
@@ -202,7 +203,7 @@ Update this section at the end of *every* week. Keep reflections concise, focusi
 - **Plan for Next Week:**
   - Start looking into actual lightweight reward models. 
   
-### Week 05: Focus Area - Research Integrity Training
+### 13/08/2026: Focus Area - Research Integrity Training
 
 - **Activities Completed:**
   - Completed the UL Research Integrity training via Epigeum
@@ -215,7 +216,7 @@ Update this section at the end of *every* week. Keep reflections concise, focusi
 - **Plan for Next Week:**
    - more review of literature and creation of initial template / introduction
 
-### Week 06: Focus Area - Testing how my topic compares to recent literature
+### 18/08/2026: Focus Area - Testing how my topic compares to recent literature
 
 - **Activities Completed:**
   - Read "Agentic Predictor" paper, it closely overlaps with my research question and does alot of the things I was planning to do
@@ -233,7 +234,7 @@ Update this section at the end of *every* week. Keep reflections concise, focusi
   - More research in EU AI Acts
   - Start writing introduction / lit review from template
 
-### Week 07: Focus Area - Settling on a direction
+### 25/08/2026: Focus Area - Settling on a direction
 
 - **Activities Completed:**
   - Read Article 14 of the EU AI Act in full
@@ -248,7 +249,7 @@ Update this section at the end of *every* week. Keep reflections concise, focusi
 - **Plan for Next Week:**
   - Complete Introduction and Mini lit review in full
 
-### Week 08: Focus Area - Finishing intro and lit review
+### 01/09/2026: Focus Area - Finishing intro and lit review
 
 - **Activities Completed:**
   - Finished the introduction in full, all the five parts the brief asks for 
@@ -265,6 +266,19 @@ Update this section at the end of *every* week. Keep reflections concise, focusi
 - **Plan for Next Week:**
   - TBD....
 
-*(Continue adding weekly blocks as the module progresses)*
+### 12/11/2026: Focus Area - Re-thinking the topic
 
-[**NOTE:**]{.underline} Make sure to regular commits to the GitHub repository as the research notebook is updated. These commits will also form part of the evaluation of your work.
+- **Activities Completed:**
+  - Came back after a break and realised my current RQ on allocating human oversight wasnt something I wanted to commit three months to, so went back to exploring
+  - Downloaded and went through the Who&When dataset, 184 failed multi-agent runs, each labelled with the agent and step that caused the failure
+  - Re-read my FYP paper
+  - looked into the following possible pivots:
+    - Credit assignment for agents: estimating at runtime how much each agent contributes to the final task.
+    - Human oversight of agents under the EU AI Act: when and how humans should step in. (https://artificialintelligenceact.eu/article/14/)
+    - Brain-inspired architectures: using the fruit fly's connectome as a neural network architecture. A full male fly connectome was released this year. (https://male-cns.janelia.org/)
+- **Key Insights / Discoveries:**
+  - Failure attribution is moving really fast, dozens of 2026 papers, so proposing yet another attribution method wouldnt be a real contribution
+  - LLM judges are weak at this, in Who&When the best method got the right agent 53.5% of the time but the right step only 14.2%
+  - My FYP logs record what the agent did and whether it worked, but never who was to blame
+
+
