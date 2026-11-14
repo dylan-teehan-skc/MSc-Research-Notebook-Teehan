@@ -202,5 +202,18 @@ Update this section at the end of *every* week. Keep reflections concise, focusi
   - Failure attribution is moving really fast, dozens of 2026 papers, so proposing yet another attribution method wouldnt be a real contribution
   - LLM judges are weak at this, in Who&When the best method got the right agent 53.5% of the time but the right step only 14.2%
   - My FYP logs record what the agent did and whether it worked, but never who was to blame
-  - 
 
+### 14/11/2026: Focus Area - Locking in the new direction and starting the lit review matrix
+
+- **Activities Completed:**
+  - Pivoted from failure attribution to evolving the hierarchy of a multi-agent system with a genetic algorithm, with cost in the fitness 
+  - Read EvoMAS and Cemri et al. (Why Do Multi-Agent LLM Systems Fail?) in full
+  - Set up a new lit review matrix
+- **Key Insights / Discoveries:**
+  - EvoMAS is the closest overlap so far.
+  - Describing a team as a config file instead of code is smart
+- **Obstacles Encountered & How You Overcame Them:**
+  - EvoMAS has no train/test split and an LLM judge picks the winner, and Cemri's claim that better models won't fix MAS is never tested, so I'm treating both as weaker evidence
+- **Plan for Next Week:**
+  - Snowball EvoMAS citations (EvoAgent, ARG-Designer, MASS, MetaAgent)
+  
