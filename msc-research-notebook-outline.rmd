@@ -31,91 +31,7 @@ Document any major changes in direction here. (e.g., *"Switched from quantitativ
 
 ## 2. Critical Source Evaluation Log
 
-Do not just copy and paste citations. For every core paper that shapes your final Introduction, document your active reading process here. Also note papers that looked promising but you decided, on review, to exclude them. Note reasons for exclusion.
-
-### Survey of Self-Evolving Agents
-
-- H. Gao et al., "A Survey of Self-Evolving Agents: What, When, How, and Where to Evolve on the Path to Artificial Super Intelligence," Transactions on Machine Learning Research, 2026.
-- This paper was selected as it covers a variety of papers, dicsussing each papers strengths and weaknesses. While previous surveys cover LLM agents generally, they often treat adaptation as a secondary feature. This paper provides the first unified taxonomy specifically dedicated to self-evolving agents.
-- The authors split up their research through 4 different perspectives - What to evolve, when to evolve, how to evolve, and where to evolve. They use the Markov Decision Process (POMDP) framework here.
-- Theres a shift from passive architectures which use fixed data, to actual active artchitetures which evolve and build their own environments and learn. The paper also formalizes a concept called "intra-test-time self-evolution," 
-  which essentially means agents can dynamically rewrite their own strategies or update their context on the fly to tackle a tough problem the second they encounter it. 
-  Automatically discovered multi agent workflows actually seems to outperform the agent structures which humans design.
-- This paper discusses self-improving systems which links directy to my topic, By breaking down exactly what an agent can evolve and when those changes should happen; the paper discusses appropriate frameworks for text based self improving systems.
-
-### Agentic Predictor
-
-- P. Trirat, W. Jeong, and S. J. Hwang, "Agentic predictor: Performance prediction for agentic workflows via multi-view encoding," in Proc. Int. Conf. Learn. Represent. (ICLR), 2026.
-- This is the paper I flagged in my Week 06 log as overlapping heavily with my original RQ. I read it in full to confirm exactly how much it overlaps and whether there was still a genuine gap left for me, rather than just excluding it on the abstract alone.
-- A lightweight predictor that estimates whether a candidate multi-agent workflow will succeed on a task without executing it, replacing costly LLM trial and error evaluation. 
-- The predictor only outputs a binary pass/fail signal, so it can't capture more nuanced workflow quality.
-- This paper essentially already solves the problem my original RQ was targeting, and does it well. That's why I pivoted.
-
-### Oversight Has a Capacity: Calibrating Agent Guards to a Subjective, Fatiguing Human
-
-- E. Turan, "Oversight has a capacity: Calibrating agent guards to a subjective, fatiguing human," arXiv preprint arXiv:2606.08919, 2026.
-- This paper was selected as it highlights the problem within human-in-the-loop systems, I know myself from working with AI systems that relentess neccesity from AI systems for human intervention cause humans to become careless and they tend to just "assume' the AI has made the right decisions after a porportion of time.
-- This paper highlights a key problem, if a system has 2 different guards - Guard A, requires 5 human escalations a day; whereas Guard B requires 500 escalations a day, which would you presume is safer. Many would say Guard B and it has more human oversight than Guard A. Yet this answer
-  treats the human as a fixed reliable oracle. But the human isnt fixed, by the 300th approval the human is not fixed, they are primed to continue clicking approve. I've seen this problem within those who "Vibe Code", initially the human starts meticulouslly checking every details and code smell but after 
-  a period of time the human is fatigued and they just presume the AI is correct. I've fell into this pit in past residencies, hence this paper really resignated with me. This paper adresses this problem and the tradeoffs between escalting everything vs being very selective with what you escalate.
-
-### FALCON: Fatigue-Aware Learning to Defer
-
-- Z. Zhang, C. C. Nguyen, D. Rosewarne, K. Wells, and G. Carneiro, "Fatigue-aware learning to defer via constrained optimisation," arXiv preprint arXiv:2604.00904, 2026.
-- Turan names FALCON as where the fatiguing reviewer idea came from, so I went back to the source.
-- The area is called "learning to defer", which just means teaching a system when to answer itself and when to hand the decision to a person. The problem is that nearly all of this work assumes the person is equally sharp on their first decision and their five hundredth, which obviously isnt true.
-- FALCON fixes that by tracking how much the person has already done. They call it a "Constrained Markov Decision Process" but in practice it means the system remembers the running workload and factors that in when deciding whether to bother the human again
-- It beats the models that assume a fixed human no matter how often it defers.
-- Its still one person handling one queue of decisions.
-- Most useful thing is the terminology. What I had been calling fatigue is actually called the "vigilance decrement" in human factors research, which is the drop in accuracy people get when doing the same checking task over and over.
-
-### Berlin 2000 - excluded
-
-- L. Berlin, "Liability of interpreting too many radiographs," AJR Am. J. Roentgenol., vol. 175, no. 1, pp. 17-22, Jul. 2000.
-- FALCON cites this for a striking claim I wanted for my introduction, a radiologist who missed a cancer after reading 162 cases in one day when the normal workload is around 50. Turan's fatigue result is only simulated, so a real case would have strengthened my argument.
-- the claim I wanted to make from Falcon was not a study, its a case report in AJR's "Malpractice Issues in Radiology" column about one lawsuit that settled out of court for $1 million.
-- The 162 and 50 arent findings, they are expert witnesses arguing in court. 
-- Excluded. Using it would have meant passing off courtroom testimony as an empirical finding
-
-### The Vigilance Decrement- useful but excluded as it wasn't related to AI in any manner, also contradictatory in some ways
-
-- R. M. Klein and B. B. T. Feltmate, "The vigilance decrement: Its first 75 years," Frontiers in Cognition, vol. 4, art. 1632885, 2025.
-- After the Berlin problem I went looking for a proper source on the vigilance decrement rather than relying on FALCON's description of it.
-- Its a review of 75 years of research on Vigilance Decrement, mainly looking at radiology and air traffic control.
-- The most interesting bit was that Mackworth found breaks and also feedback could reduce the decrement, but telling people to be more attentive had no effect. 
-- Didnt make it into the paper. I only have two pages and FALCON paper already carries the fatigue argument.
-
-### Why Do Multi-Agent LLM Systems Fail?
-
-- M. Cemri et al., "Why do multi-agent LLM systems fail?," in Proc. 39th Conf. Neural Inf. Process. Syst. (NeurIPS), Datasets and Benchmarks Track, 2025.
-- My whole paper is about multi-agent systems but everything I had read up to this point was single agent. I needed something that actually shows multi-agent systems fail differently.
-- They collected 1642 recorded runs across seven different multi-agent frameworks and had experts label what went wrong in each. Failure rates were between 41% and 86.7%.
-- The strongest thing is the argument that better models will not fix this. They say the fault is organisational and how the agents are structured
-
-### SAIGuard 
-
-- R. Shi et al., "SAIGuard: Communication-state simulation for proactive defense of LLM multi-agent systems," arXiv preprint arXiv:2606.12474, 2026.
-- I wanted something to use as a basaline to show how systems perform without humans in the loop
-- SAIGuard treats the multi-agent system as a graph of agents talking to each other. Before a message is delivered it simulates what would happen if it was, and if that looks dangerous it cleans up or rewrites the message rather than delivering it.
-- This stops the problem before it happens rather than being reactive
-- Links to my Layer 1, where I stop the problem at the source 
-
-### Reframing LLM Agent Security as an Agent-Human Interaction Problem
-
-- P. Wang, Y. Li, and Y. Tian, "Reframing LLM agent security as an agent-human interaction problem," arXiv preprint arXiv:2605.24309, 2026.
-- This is the one that turned my gap from something I was asserting into something with actual evidence behind it.
-- They went through 59 academic papers, 21 real deployed agent systems and 26 security plugins and compared what industry actually uses against what academia studies.
-- Every single one of the 21 deployed systems keeps a human in the security loop, none of them trust the model on its own to decide if an action is safe.
-- Their point is the problem isnt too little human involvement, its that ”current human participation mechanisms are far from satisfactory”
-- Its a preprint which is the main issue
-
-### Which Agent Causes Task Failures and When? On Automated Failure Attribution of LLM Multi-Agent Systems
-
-- 
--
--
-
-*(Duplicate this block as you discover new literature throughout the course)*
+[Lit Review Matrix](https://docs.google.com/spreadsheets/d/1jHJXa_w6Oe4R1duSk45B3ZXFAXkbxaE6rk9FDM63uSY/edit?usp=sharing) - Each paper has one row covering all important aspects of papers.  A CSV snapshot is saved in lit-review-snapshots as a record of progress.
 
 ------------------------------------------------------------------------
 
@@ -285,5 +201,5 @@ Update this section at the end of *every* week. Keep reflections concise, focusi
   - Failure attribution is moving really fast, dozens of 2026 papers, so proposing yet another attribution method wouldnt be a real contribution
   - LLM judges are weak at this, in Who&When the best method got the right agent 53.5% of the time but the right step only 14.2%
   - My FYP logs record what the agent did and whether it worked, but never who was to blame
-
+  - 
 
