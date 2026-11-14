@@ -2,7 +2,7 @@
 
 - **Student Name:** Dylan Teehan
 - **Student ID:** 23365498
-- **Proposed Research Title:** Predicting Individual Failure Attribution in Multi-Agent Systems [TBC]
+- **Proposed Research Title:** Evolving the Hierarchy of LLM Multi-Agent Systems with a Genetic Algorithm 
 - **GitHub Repository Link:** https://github.com/dylan-teehan-skc/MSc-Research-Notebook-Teehan.git
 
 ------------------------------------------------------------------------
@@ -13,9 +13,9 @@ Use this section to map out how your project evolves over the block. Whenever yo
 
 ### Current Working Research Question(s)
 
-> *Last Updated: 20/08/2026*
+> *Last Updated: 14/11/2026*
 
-How can human oversight in multi-agent AI systems be calibrated to the risk of individual agent actions, such that high-risk actions receive meaningful human review without overwhelming the operator with low-risk escalations?
+Can a genetic algorithm that evolves the structure of an LLM multi-agent hierarchy lower its task failure rate compared with hand-designed hierarchies and a single agent, at the same LLM-call budget?
 
 ### The Pivot Log
 
@@ -25,7 +25,8 @@ Document any major changes in direction here. (e.g., *"Switched from quantitativ
 |:-----------------|:-----------------|:-----------------|:-----------------|
 | 19/07/2026 | Broad exploration of AI Agentic Systems and Self-Optimising Agent Workflows without a defined problem statement. | Evaluating the use of lightweight predictive reward models to filter and prune automatically discovered multi-agent workflow topologies. | Literature screening (specifically Gao et al, 2026) revealed that AI agent architecture outperfroms humans, but  the main bottleneck in this area is the computational overhead and API costs. Finding a method to mitigate or remove this bottleneck is pivotal; therefore, my topic will focus specifically on early stage predictive filtering to reduce computational overhead when agents autonomously build their own runtime architectures. |
 | 13/08/2026 | Evaluating lightweight predictive reward models to filter and prune automatically discovered multi-agent workflow topologies -> reducing computational overhead. | distributing human oversight for multi-agent AI systems effectively | Agentic Predictor paper already does the reward model for workflow optimisation which I planned and i've seen alot of articles and videos online about the new EU act which sparked my interest |
-| 12/11/2026 | Distributing human oversight for multi-agent AI systems effectively | Failure attribution in multi-agent AI systems: when an agentic workflow fails, identifying what caused the failure and the individual agent responsible. Working topic: how well cheaper LLM-based attributions (an LLM judge analysing execution traces) agree with more expensive counterfactual approaches (agent-level interventions and workflow replays), and whether we can predict when the cheaper attributions can be trusted | 
+| 12/11/2026 | Distributing human oversight for multi-agent AI systems effectively | Failure attribution in multi-agent AI systems: when an agentic workflow fails, identifying what caused the failure and the individual agent responsible. Working topic: how well cheaper LLM-based attributions (an LLM judge analysing execution traces) agree with more expensive counterfactual approaches (agent-level interventions and workflow replays), and whether we can predict when the cheaper attributions can be trusted |
+| 13/11/2026 | Failure attribution in multi-agent AI systems: how well cheap LLM-judge attributions agree with expensive counterfactual replays. | Evolving the hierarchy of LLM multi-agent systems with a genetic algorithm to lower task failure rates. |  Cemri et al. (2025) showed that many multi-agent failures come from how agents are organised, not the models, so I want to fix the structure itself. EvoMAS (ICML 2026) evolves agent hierarchies but cannot add or remove agents, which leaves a gap I can test. |
 
 ------------------------------------------------------------------------
 
