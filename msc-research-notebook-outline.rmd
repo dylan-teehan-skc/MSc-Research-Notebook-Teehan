@@ -43,7 +43,7 @@ In line with academic integrity policies, any use of digital tools (AI search en
 | Date | Tool Used (e.g., ChatGPT, Elicit, Claude) | Task Performed (e.g., Literature search, refining a sentence, brainstorming variables) | The Exact Prompt or Input Query Used | How you critically evaluated/modified the output before using it |
 |:--------------|:--------------|:--------------|:--------------|:--------------|
 | 13/08/2026 | Claude | Literature Search for Pivot | "find me consulting website pwc and cap gemini free whitepapers highlighting disruptions in markets" then "give me papers more targeted towards ai and multi agent systems" | Several links it first returned were landing pages, dead or gated. Noted capgemini's two headline trust stats - 27% vs 22% are internally inconsistent, read abstract, checked dates and authors before actually going ahead and reading the papers |
-
+| 15/08/2026 | Semantic Scholar | Literature Search on EvoMAS paper citations | N/A | Just used for paper search and snowball Evomass citations
 ------------------------------------------------------------------------
 
 ## 4. Weekly Activity & Reflection Logs
