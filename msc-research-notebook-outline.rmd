@@ -216,4 +216,21 @@ Update this section at the end of *every* week. Keep reflections concise, focusi
   - EvoMAS has no train/test split and an LLM judge picks the winner, and Cemri's claim that better models won't fix MAS is never tested, so I'm treating both as weaker evidence
 - **Plan for Next Week:**
   - Snowball EvoMAS citations (EvoAgent, ARG-Designer, MASS, MetaAgent)
+
+### 16/11/2026: Focus Area - fitness score
+
+- **Activities Completed:**
+  - Snowballed EvoMAS citations on Semantic Scholar, which led me to DeOrch (Decoupled Multi-Agent Orchestration)
+  - Read EvoFlow and AFlow in full and updated the lit review matrix
+- **Key Insights / Discoveries:**
+  - Three ways to put cost in the fitness: EvoMAS subtracts it (Metrics - β × Cost), EvoFlow keeps it as its own objective (Pareto with IBEA), and DeOrch multiplies it (Q × exp(-β × c)) so a cheap run that fails still scores 0. Comparing these could be part of my project
+  - Count cost in LLM calls like DeOrch does, and copy their token-matched baseline as a fair-budget control
+  - EvoFlow's niching: a cheap team might suit easy questions and a bigger team hard ones, so there may not be one best team
+  - EvoFlow's mutations (swap the model, the prompt or the structure) and LLM crossover are operators I can reuse
+  - AFlow writes workflows as code, but EvoMAS showed config files run more reliably, so I'll describe teams as configs
+- **Obstacles Encountered & How You Overcame Them:**
+  - EvoFlow's headline numbers contradict each other (5.91% vs 6.42% above AFlow), so I only take numbers from results sections
+- **Plan for Next Week:**
+  - Read MaAS and IBEA 
+  - Snowball DeOrch (MAS-Orchestra, Conductor)
   
