@@ -233,4 +233,22 @@ Update this section at the end of *every* week. Keep reflections concise, focusi
 - **Plan for Next Week:**
   - Read MaAS and IBEA 
   - Snowball DeOrch (MAS-Orchestra, Conductor)
+
+### 18/11/2026: Focus Area - Knockout tests, cost objectives and the first interim draft
+
+- **Activities Completed:**
+  - Read Who&When, then forward snowballed to Who&When Pro
+  - Read MaAS and IBEA from last week's plan
+  - Wrote a short draft in docs of interim report / plan
+- **Key Insights / Discoveries:**
+  - Who&When's decisive error (fix one step, see if the run flips to success) is cool
+  - MaAS: dropping the cost term kept accuracy but raised cost, so the cost term matters
+  - IBEA needs no weights, but never shows Pareto beats a simple cost penalty
+  - Hao et al.'s hand-built team lost to a single agent on 6 of 9 columns, so a single agent must be a baseline
+- **Obstacles Encountered & How You Overcame Them:**
+  - Who&When's labels are expert judgement and nobody re-ran a fixed step to check them, annotators were unsure about 15-30% of their labels
+  - Too many papers to read in full, so I used AI structured reads to triage. These need checking against the PDF before I quote anything
+- **Plan for Next Week:**
+  - Decide how to encode a team (config file vs grammar vs code)
+  - Start building the runner that executes a team and counts LLM calls
   
