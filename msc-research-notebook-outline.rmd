@@ -234,7 +234,7 @@ Update this section at the end of *every* week. Keep reflections concise, focusi
   - Read MaAS and IBEA 
   - Snowball DeOrch (MAS-Orchestra, Conductor)
 
-### 18/11/2026: Focus Area - Knockout tests, cost objectives and the first interim draft
+### 21/11/2026: Focus Area - looking at snowballs
 
 - **Activities Completed:**
   - Read Who&When, then forward snowballed to Who&When Pro
@@ -250,5 +250,18 @@ Update this section at the end of *every* week. Keep reflections concise, focusi
   - Too many papers to read in full, so I used AI structured reads to triage. These need checking against the PDF before I quote anything
 - **Plan for Next Week:**
   - Decide how to encode a team (config file vs grammar vs code)
-  - Start building the runner that executes a team and counts LLM calls
+
+### 24/11/2026: Focus Area - start writing
+
+- **Activities Completed:**
+  - Narrowed my focus to two questions: do multi-agent systems outperform a single agent, and can an evolutionary algorithm build a multi-agent system that does
+  - Started the paper in the IEEE template, with sections following the brief
+  - Wrote the start of the introduction, looking back at FYP
+- **Key Insights / Discoveries:**
+  - The literature doesn't agree on whether multi-agent systems beat a single agent, so that has to be answered first, before asking whether evolution can build a better one
+  - Framed the problem around answering research questions on the web, since it needs searching, reading conflicting sources and changing direction, which is what agents are good at
+- **Plan for Next Week:**
+  - Interim report
+
+
   
