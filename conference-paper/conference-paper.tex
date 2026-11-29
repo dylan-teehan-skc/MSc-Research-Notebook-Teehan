@@ -27,7 +27,7 @@ Limerick, Ireland \\
 
 Finding the answer to a question is rarely a single lookup. The answer you are looking for may be spread out or hidden behind paywalls. Finding it means refining your search technique, reading sources that juxtapose one another and changing direction when leads run try. Large language models (LLMs) now simplify this work. Through weaving reasoning with tool calls, agents are now capable of searching the internet and finding results that shape its next steps. Agents thrive in open-ended, adaptive work. As expectations rise for AI agents, it brings the complexity and challenges of deploying such agents to manage arrays of tasks \cite{talebirad2023multiagent}.  
 
-In response to this researchers have developed Multi-Agent Systems, and the industry is betting on teams of agents to be the way forward  \cite{cheng2026optimas,xia2025liveswe}. There has been a proliferation towards adopting such agentic systems. Yet, The literature on whether MAS outperform single agent systems is conflicting \cite{wang2024rethinking,kim2026capable}. One one side, 
+In response to this researchers have developed Multi-Agent Systems, and the industry is betting on teams of agents to be the way forward  \cite{cheng2026optimas,xia2025liveswe}. There has been a proliferation towards adopting such agentic systems. Yet, The literature on whether MAS outperform single agent systems is conflicting \cite{wang2024rethinking,kim2026capable}. One one s
 
 
 \section{Aims, Objectives and Research Questions}
@@ -35,6 +35,21 @@ In response to this researchers have developed Multi-Agent Systems, and the indu
 The aim of this paper is to measure whether mutiple agents 
 \section{Literature Review}
 
+What is an Agent?
+
+The most useful definition of ``agent'' is based on agency: agents are autonomous, asynchronous, long-lived processes that have state \cite{ref_blanchfield}. Humans do not provide them with hardcoded knowledge in advance; they determine their actions on the fly, with tools and the job description being the only constraints. For simplicity, an agent can be decomposed into four sub-components:
+\begin{enumerate}
+\item \textbf{Brain}: An LLM trained on vast amounts of data, which can be fine-tuned to specific preferences and domains.
+\item \textbf{Reasoner}: Helps the agent plan, decompose tasks into smaller workable sub-tasks, and make decisions. Common reasoning strategies include Chain of Thought (CoT), Reasoning Without Observation (ReWOO), and ReAct (Reason + Act).
+\item \textbf{Memory}: Agents typically have two types of memory:
+\begin{enumerate}
+\item \textit{Short-term memory}: Temporary, relevant only to the current task context.
+\item \textit{Long-term memory}: Preserves insights from past interactions, allowing the agent to recognise contextual patterns and learn from previous executions.
+\end{enumerate}
+\item \textbf{Tools}: External resources or systems the agent can access to perform actions and gather information. Tools extend the agent's capabilities beyond reasoning and language understanding. The Model Context Protocol (MCP), introduced by Anthropic in late 2024 \cite{ref_mcp}, has emerged as the industry standard for connecting agents to external tools. MCP defines a lightweight JSON-RPC interface through which an agent can discover available tools, inspect their parameter schemas, and invoke them.
+\end{enumerate}
+
+While short-term memory is inherent to LLM context windows, most agent frameworks lack mechanisms to learn from their past. Agents repeat the same reasoning and exploratory tool calls across identical tasks with no facility to retain and apply insights from previous executions.
 \section{Requirements and Scope}
 \section{Methodology and Development Approach}
 \section{Implementation Progress to Date}
@@ -51,6 +66,8 @@ The aim of this paper is to measure whether mutiple agents
 \bibitem{wang2024rethinking} Q. Wang, Z. Wang, Y. Su, H. Tong, and Y. Song, ``Rethinking the bounds of LLM reasoning: Are multi-agent discussions the key?'' 2024, \textit{arXiv:2402.18272}. [Online]. Available: \url{https://arxiv.org/abs/2402.18272}
 
 \bibitem{kim2026capable} Y. Kim \textit{et al.}, ``Capable language models can outgrow the benefits of collaboration,'' \textit{Nat. Mach. Intell.}, vol. 8, pp. 1157--1172, Jul. 2026, doi: 10.1038/s42256-026-01268-y.
+
+\bibitem{ref_blanchfield} S. Blanchfield, ``Many meanings of AI agent,'' Sean Blanchfield. Accessed: Mar. 24, 2026. [Online]. Available: \url{https://seanblanchfield.com/2024/08/many-meanings-of-agent}
 
 \end{thebibliography}
 \end{document}
