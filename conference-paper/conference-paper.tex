@@ -27,7 +27,8 @@ Limerick, Ireland \\
 
 Finding the answer to a question is rarely a single lookup. The answer you are looking for may be spread out or hidden behind paywalls. Finding it means refining your search technique, reading sources that juxtapose one another and changing direction when leads run try. Large language models (LLMs) now simplify this work. Through weaving reasoning with tool calls, agents are now capable of searching the internet and finding results that shape its next steps. Agents thrive in open-ended, adaptive work. As expectations rise for AI agents, it brings the complexity and challenges of deploying such agents to manage arrays of tasks \cite{talebirad2023multiagent}.  
 
-In response to this researchers have developed Multi-Agent Systems, and the industry is betting on teams of agents to be the way forward  \cite{cheng2026optimas,xia2025liveswe}. There has been a proliferation towards adopting such agentic systems. Yet, The literature on whether MAS outperform single agent systems is conflicting \cite{wang2024rethinking,kim2026capable}. One one s
+In response to this researchers have developed Multi-Agent Systems, and the industry is betting on teams of agents to be the way forward  \cite{cheng2026optimas}. There has been a proliferation towards adopting such agentic systems. Yet, the literature is divided on whether
+a team of agents outperforms a single agent. \cite{wang2024rethinking,kim2026capable}. Cost makes the implication of running mutliple agents worse. 
 
 
 \section{Aims, Objectives and Research Questions}
@@ -37,7 +38,7 @@ The aim of this paper is to measure whether mutiple agents
 
 What is an Agent?
 
-The most useful definition of ``agent'' is based on agency: agents are autonomous, asynchronous, long-lived processes that have state \cite{ref_blanchfield}. Humans do not provide them with hardcoded knowledge in advance; they determine their actions on the fly, with tools and the job description being the only constraints. For simplicity, an agent can be decomposed into four sub-components:
+"Agent" can be defined in several ways.  The most useful definition of ``agent'' is based on agency: agents are autonomous, asynchronous, long-lived processes that have state \cite{ref_blanchfield}. Humans do not provide them with hardcoded knowledge in advance; they determine their actions on the fly, with tools and the job description being the only constraints. For simplicity, an agent can be decomposed into four sub-components:
 \begin{enumerate}
 \item \textbf{Brain}: An LLM trained on vast amounts of data, which can be fine-tuned to specific preferences and domains.
 \item \textbf{Reasoner}: Helps the agent plan, decompose tasks into smaller workable sub-tasks, and make decisions. Common reasoning strategies include Chain of Thought (CoT), Reasoning Without Observation (ReWOO), and ReAct (Reason + Act).
@@ -60,8 +61,6 @@ While short-term memory is inherent to LLM context windows, most agent framework
 \bibitem{talebirad2023multiagent} Y. Talebirad and A. Nadiri, ``Multi-agent collaboration: Harnessing the power of intelligent LLM agents,'' 2023, \textit{arXiv:2306.03314}. [Online]. Available: \url{https://arxiv.org/abs/2306.03314}
 
 \bibitem{cheng2026optimas} Y. Cheng \textit{et al.}, ``OptiMAS: Automatically optimize multi-agent system,'' 2026, \textit{arXiv:2608.21918}. [Online]. Available: \url{https://arxiv.org/abs/2608.21918}
-
-\bibitem{xia2025liveswe} C. S. Xia, Z. Wang, Y. Yang, Y. Wei, and L. Zhang, ``Live-SWE-agent: Can software engineering agents self-evolve on the fly?'' 2025, \textit{arXiv:2511.13646}. [Online]. Available: \url{https://arxiv.org/abs/2511.13646}
 
 \bibitem{wang2024rethinking} Q. Wang, Z. Wang, Y. Su, H. Tong, and Y. Song, ``Rethinking the bounds of LLM reasoning: Are multi-agent discussions the key?'' 2024, \textit{arXiv:2402.18272}. [Online]. Available: \url{https://arxiv.org/abs/2402.18272}
 
