@@ -9,6 +9,17 @@
 \usepackage{textcomp}
 \usepackage{xcolor}
 \usepackage{tikz}
+\usepackage{listings}
+\usepackage{xcolor}
+\renewcommand\ttdefault{lmtt}
+\lstdefinelanguage{json}{
+  keywords=[1]{name,agents,id,role,reads,tools,answer_from,params,replan},
+  keywords=[2]{true,false,null}}
+\lstset{basicstyle=\ttfamily\footnotesize\color[HTML]{808080}, identifierstyle=\color[HTML]{A31515},
+  keywordstyle=[1]\color[HTML]{0451A5}, keywordstyle=[2]\color[HTML]{0000FF},
+  numbers=left, numberstyle=\tiny\color{gray}, frame=single, rulecolor=\color{gray!50},
+  xleftmargin=1.5em, captionpos=b, columns=fullflexible, keepspaces=true}
+
 \usetikzlibrary{arrows.meta,positioning,fit,calc}
 \def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
     T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
@@ -22,8 +33,7 @@ Teams Under a Fixed Budget}
 \author{\IEEEauthorblockN{Dylan Teehan}
 \IEEEauthorblockA{\textit{Dept. of Computer Science and Information Systems} \\
 \textit{University of Limerick} \\
-Limerick, Ireland \\
-23365498@studentmail.ul.ie}
+Interim Report\\}
 }
 
 \maketitle
@@ -36,7 +46,6 @@ Limerick, Ireland \\
 \begin{tabularx}{\columnwidth}{@{}lX@{}}
 \toprule
 Student & Dylan Teehan \\
-Programme & MSc Immersive Software Engineering \\
 Supervisor & Dr James Patten \\
 Working title & Do Teams of AI Agents Beat One Agent? Comparing and Evolving Multi-Agent Research Teams Under a Fixed Budget .\\
 Proposal title & Knowing When to Ask: Human Escalation in Multi-Agent AI Systems \\
@@ -121,6 +130,26 @@ The GAIA dataset was the initial choice, but after further research its clear to
 
 Fig.~\ref{fig:arch} shows the architecture. Both research questions run every team through one shared evaluation harness, so teams differ only in structure. The runner executes a team configuration and routes every model call through a spend meter, which reserves the call's cost in advance and stops the question when the cap would be exceeded. Tool calls pass through the MCP server, which offers BM25 search and document reading over the fixed BrowseComp-Plus corpus. Only the scorer LLM sees correct answers: it checks each answer by exact match and calls an LLM judge only when they differ. A ledger stores every call, cost and score. 
 
+\subsection{Team Configuration Model}
+
+Each team is written as a short JSON file that lists its agents and who passes work to whom, taking inspiration from EvoMAS  \cite[Fig.~9]{hu2026evomas}. For each agent, the file gives its job (for example planner, worker or solver) and whose output it reads before it starts. The file also says how the final answer is chosen, for example by a majority vote. Before a team runs, a checker rejects it if it has more than six agents, is nested more than four levels deep, has an agent whose output nobody uses, or has agents waiting on each other in a loop. Every agent uses the same model and tools, so teams differ only in how they are organised. The ReWOO file is shown in listing 1.
+
+\medskip
+
+% ---- BODY: replaces the minted figure ----
+\begin{lstlisting}[language=json, caption={The ReWOO team as a configuration file.}, label={lst:config}]
+{"name": "rewoo",
+ "agents": [
+  {"id": "planner", "role": "planner"},
+  {"id": "worker",  "role": "worker",
+   "reads": ["planner"], "tools": "all"},
+  {"id": "solver",  "role": "solver",
+   "reads": ["planner", "worker"]}],
+ "answer_from": "solver",
+ "params": {"replan": false}}
+\end{lstlisting}
+
+
 \begin{figure*}[t]
 \centering
 \begin{tikzpicture}[font=\scriptsize, >=Stealth,
@@ -199,8 +228,7 @@ Fig.~\ref{fig:arch} shows the architecture. Both research questions run every te
 
 \section{Implementation Progress to Date}
 
-\textbf{External funding.} In November 2026, I applied to two researcher access programmes: the OpenAI Researcher Access Program, which offers up to US\$1,000 in API credits, and Google's Gemini API research programme. If successful, the additional credits will support a larger held-out evaluation set and more experimental repetitions. Regardless of the outcome, the study will proceed within the existing \texteuro100 budget.
-
+\textbf{External funding.} In mid November, I applied to two researcher access programmes: the OpenAI Researcher Access Program, which offers up to US\$1,000 in API credits, and Google's Gemini API research programme. If successful, the additional credits will support a larger held-out evaluation set and more experimental repetitions. Regardless of the outcome, the study will proceed within the existing budget (To be decided).
 
 
 \begin{thebibliography}{00}
