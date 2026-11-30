@@ -8,6 +8,8 @@
 \usepackage{tabularx}
 \usepackage{textcomp}
 \usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc}
 \def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
     T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
 \usepackage[hidelinks]{hyperref}
@@ -52,10 +54,10 @@ Repository & \url{https://github.com/dylan-teehan-skc/MSc-Research-Notebook-Teeh
 Finding the answer to a question is rarely a single lookup. The answer you are looking for may be spread out or hidden behind paywalls. Finding it means refining your search technique, reading sources that juxtapose one another and changing direction when leads run try. Large language models (LLMs) now simplify this work. Through weaving reasoning with tool calls, agents are now capable of searching the internet and finding results that shape its next steps. Agents thrive in open-ended, adaptive work. As expectations rise for AI agents, it brings the complexity and challenges of deploying such agents to manage arrays of tasks \cite{talebirad2023multiagent}.  
 
 In response to this researchers have developed Multi-Agent Systems, and the industry is betting on teams of agents to be the way forward  \cite{cheng2026optimas}. There has since been a proliferation towards adopting such agentic systems. Yet, the literature is divided on whether
-a team of agents outperforms a single agent. \cite{wang2024rethinking,kim2026capable}. Cost makes the implication of running multiple agents worse. 
+a team of agents outperforms a single agent \cite{wang2024rethinking,kim2026capable}. Cost makes the implication of running multiple agents worse. 
 
 
-\section{Aims, Objectives and Research Questions}
+\section{Research Questions, Aims and Objectives}
 
 \subsection{Research Questions and Hypotheses}
 
@@ -64,16 +66,23 @@ outperforms a single tool-using agent at the same cost. We also question whether
 evolutionary search can create a team that performs better than these
 hand-designed teams on certain kinds of question.
 \begin{itemize}
-\item \textbf{RQ1.} At the same maximum model API spend per question, do any of six hand-designed teams answer more research questions correctly than one tool-using assistant, at different difficulty levels?
-\item \textbf{RQ2.}  At the same maximum API spend per question, does a team found by fitness-guided evolution answer more research questions correctly than each of the six well-known hand-designed teams?
+\item \textbf{RQ1.} Hw do six established, hand-designed multi-agent architectures compare with a single tool-using assistant in answering research questions of varying difficulty?
+
+\item \textbf{RQ2.} Can a multi-agent team discovered through fitness-guided evolution achieve higher answer accuracy than the six established, hand-designed architectures?
+
 \end{itemize}
+
+Both research questions being evalueated at the same maximum model API spend per question.
+
 \subsection{Objectives}
 \begin{enumerate}
 \item \textbf{O1:} Build a single agent and the seven widely used multi-agent team designs, all using the same model and tool-kit.
 \item \textbf{O2:} Compare the single agent with each team on the same fixed question set, under the same spending cap per question.
+\item \textbf{O3:} Build an evolutionary algorithm that generates multi-agent hierarchy designs, and test whether the best evolved design outperforms the seven hand-designed hierarchies .
 \end{enumerate}
 \section{Literature Review}
-
+Lit review matrix (in progress):
+\href{https://docs.google.com/spreadsheets/d/1jHJXa_w6Oe4R1duSk45B3ZXFAXkbxaE6rk9FDM63uSY/edit?usp=sharing}{Link}
 \subsection{What is an Agent?}
 
 "Agent" can be defined in several ways.  The most useful definition of ``agent'' is based on agency: agents are autonomous, asynchronous, long-lived processes that have state \cite{ref_blanchfield}. Humans do not provide them with hardcoded knowledge in advance; they determine their actions on the fly, with tools and the job description being the only constraints. For simplicity, an agent can be decomposed into four sub-components:
@@ -93,12 +102,105 @@ While short-term memory is inherent to LLM context windows, most agent framework
 \subsection{Single agent}
 \subsection{Automated and Evolutionary Design of Teams}
 
-Hand designing agent teams is slow and doesn't carry over to new task \cite{hu2026evomas}.
+Hand designing agent teams is slow and doesn't carry over to new tasks \cite{hu2026evomas}. These limitations have led to a growing area of research known as Automated Design of Agentic Systems (ADAS). Aiming to invent novel agentic system designs and building blocks \cite{hu2024adas}. 
+
+The search space can include different agent roles, prompts, models, tools and coordination structures. Rather than relying on humans to manually configure these components, ADAS automates the process of discovering effective designs. The objective being to discover configurations which perform better than manually designed alternatives.
+
+One approach to this is the use of evolutionary algorithms, which draw inspiration from biological evolution. It starts by generating a population of candidate solutions, a fitness function is then created to evaluate performance. Elitism ensures that the best-performing solutions are retained, while selected individuals are used as parents to produce new candidates through genetic operations such as mutation and crossover. Mutation introduces changes to an existing solution, while crossover combines characteristics from two parent solutions. This process repeats over successive generations, with the aim of progressively improving the overall fitness of the population.
+
+Research literature has began applying such techniques to agentic systems.
+
+
 \subsection{Benchmarks}
 
+The GAIA dataset was the initial choice, but after further research its clear to be outdated, it has since been superseeded by BrowseComp-Plus
 \section{Requirements and Scope}
 \section{Methodology and Development Approach}
+
+\section{Design and Architecture}
+
+Fig.~\ref{fig:arch} shows the architecture. Both research questions run every team through one shared evaluation harness, so teams differ only in structure. The runner executes a team configuration and routes every model call through a spend meter, which reserves the call's cost in advance and stops the question when the cap would be exceeded. Tool calls pass through the MCP server, which offers BM25 search and document reading over the fixed BrowseComp-Plus corpus. Only the scorer LLM sees correct answers: it checks each answer by exact match and calls an LLM judge only when they differ. A ledger stores every call, cost and score. 
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[font=\scriptsize, >=Stealth,
+  box/.style={draw, rounded corners=2pt, align=center, fill=white, inner sep=3pt},
+  hbox/.style={box, text width=19mm, minimum height=9mm},
+  rq1/.style={box, fill=blue!10, draw=blue!60!black},
+  rq2/.style={box, fill=orange!15, draw=orange!70!black, text width=30mm},
+  data/.style={box, fill=gray!12, text width=15mm, minimum height=7mm},
+  lab/.style={font=\scriptsize\itshape, align=center},
+  arr/.style={->, thick},
+  arr1/.style={->, thick, blue!60!black},
+  arr2/.style={->, thick, orange!70!black}]
+
+% ---------- data (top) ----------
+\node[data, text width=62mm, minimum height=8mm] (datafit) at (8.3,0.55) {\textbf{BrowseComp-Plus}: 830 questions over a fixed corpus of 100,195 documents};
+
+% ---------- shared harness (centre) ----------
+\node[hbox] (runner) at (5.6,-1.75) {\textbf{Team runner}\\executes a JSON\\team config};
+\node[hbox] (meter) at (8.3,-1.75) {\textbf{Spend meter}\\per-question cap,\\reserved in advance};
+\node[hbox] (model) at (11.0,-1.75) {\textbf{Hosted model}\\one model,\\every role};
+\node[hbox] (tools) at (5.6,-3.35) {\textbf{MCP tools}};
+\node[hbox] (scorer) at (8.3,-3.35) {\textbf{Scorer}\\exact match, then\\LLM judge};
+\node[hbox] (ledger) at (11.0,-3.35) {\textbf{Ledger}\\calls, tokens,\\cost, scores};
+\draw[arr] (runner) -- (meter);
+\draw[arr] (meter) -- (model);
+\draw[arr, <->] (runner) -- (tools);
+\draw[arr] (runner.south east) -- (scorer.north west);
+\draw[arr] (scorer) -- (ledger);
+\draw[arr] (model) -- (ledger);
+\node[draw, very thick, rounded corners=4pt, fit=(runner)(model)(tools)(ledger), inner sep=6pt,
+  label={[font=\scriptsize\bfseries, anchor=south west]north west:Shared evaluation harness}] (harness) {};
+
+\draw[arr, gray!70!black] (datafit.south) -- (harness.north -| datafit.south);
+
+% ---------- RQ1 (left) ----------
+\node[rq1, text width=26mm, anchor=north] (designs) at (1.55,-0.45) {\textbf{RQ1: seven fixed designs}\\[2pt]
+\begin{tabular}{@{}l@{}}
+(a) ReAct, single agent\\
+(b) ReWOO\\
+(c) Orchestrator--workers\\
+(d) Generator--critic\\
+(e) Debate\\
+(f) Sample-and-vote\\
+(g) Workforce
+\end{tabular}};
+\draw[arr1] (designs.east |- runner) -- (harness.west |- runner);
+
+% ---------- RQ2 (right): evolution loop ----------
+\node[rq2] (fit) at (16.0,-0.45) {\textbf{Fitness}\\$F=G\times A\times D^{\mathrm{cost}}\times D^{\mathrm{size}}$};
+\node[rq2] (pop) at (16.0,-1.55) {\textbf{Population of 12}\\7 seeds + 5 mutants;\\child in, oldest out};
+\node[rq2] (sel) at (16.0,-2.75) {\textbf{Select parent}\\tournament of 3};
+\node[rq2] (mut) at (16.0,-3.85) {\textbf{Mutate or crossover}\\on the grammar tree};
+\node[rq2] (val) at (16.0,-4.85) {\textbf{Validate}\\$\le$6 agents, depth $\le$4};
+\draw[arr2] (fit) -- (pop);
+\draw[arr2] (pop) -- (sel);
+\draw[arr2] (sel) -- (mut);
+\draw[arr2] (mut) -- (val);
+\draw[arr2] (val.west) -| ([xshift=6mm]harness.east |- val) |- ([yshift=-2mm]harness.east |- ledger);
+\draw[arr2] ([yshift=2mm]harness.east |- runner) -- ++(8mm,0) |- (fit.west);
+\node[draw, dashed, orange!70!black, rounded corners, fit=(fit)(val), inner sep=4pt,
+  label={[font=\scriptsize\bfseries, text=orange!70!black]above:RQ2: evolutionary search}] (loop) {};
+\node[rq2, text width=30mm] (win) at (16.0,-6.55) {\textbf{Winner per run}};
+\draw[arr2] (loop.south) -- (win);
+
+% ---------- results (bottom) ----------
+\node[rq1, text width=48mm, anchor=north] (res1) at (6.0,-6.15) {\textbf{RQ1 result:} does any team beat ReAct?\\each team vs ReAct on held-out questions,\\3 repeats};
+\node[rq2, text width=50mm, anchor=north, fill=orange!15] (res2) at (11.3,-6.15) {\textbf{RQ2 result:} does evolution beat the teams?\\evolved winner vs each of the six teams};
+\draw[arr1] (harness.south -| res1.north) -- (res1.north);
+\draw[arr2] (harness.south -| res2.north) -- (res2.north);
+\draw[arr2] (win.west) -- (win.west -| res2.east);
+\end{tikzpicture}
+\caption{Study architecture. Every team runs through the same harness. RQ1 compares seven fixed designs; RQ2 evolves new teams and tests the winner on the same held-out questions.}
+\label{fig:arch}
+\end{figure*}
+
+
 \section{Implementation Progress to Date}
+
+\textbf{External funding.} In November 2026, I applied to two researcher access programmes: the OpenAI Researcher Access Program, which offers up to US\$1,000 in API credits, and Google's Gemini API research programme. If successful, the additional credits will support a larger held-out evaluation set and more experimental repetitions. Regardless of the outcome, the study will proceed within the existing \texteuro100 budget.
+
 
 
 \begin{thebibliography}{00}
@@ -114,6 +216,8 @@ Hand designing agent teams is slow and doesn't carry over to new task \cite{hu20
 \bibitem{ref_blanchfield} S. Blanchfield, ``Many meanings of AI agent,'' Sean Blanchfield. Accessed: Mar. 24, 2026. [Online]. Available: \url{https://seanblanchfield.com/2024/08/many-meanings-of-agent}
 
 \bibitem{hu2026evomas} Y. Hu \textit{et al.}, ``EvoMAS: Evolutionary generation of multi-agent systems,'' in \textit{Proc. 43rd Int. Conf. Mach. Learn. (ICML)}, 2026.
+
+\bibitem{hu2024adas} S. Hu, C. Lu, and J. Clune, ``Automated design of agentic systems,'' in \textit{Proc. Int. Conf. Learn. Represent. (ICLR)}, 2025. [Online]. Available: https://arxiv.org/abs/2408.08435
 
 \end{thebibliography}
 \end{document}
