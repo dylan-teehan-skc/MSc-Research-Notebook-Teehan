@@ -71,7 +71,7 @@ Student & Dylan Teehan \\
 Supervisor & Dr James Patten \\
 Working title & Do Teams of AI Agents Beat One Agent? Comparing and Evolving Multi-Agent Research Teams Under a Fixed Budget.\\
 Proposal title & Knowing When to Ask: Human Escalation in Multi-Agent AI Systems \\
-Word count &  3450\\
+Word count & 3,591 (excluding tables, figs and references)\\
 Repository & \url{https://github.com/dylan-teehan-skc/MSc-Research-Notebook-Teehan} \\
 \bottomrule
 \end{tabularx}
@@ -255,13 +255,13 @@ Hand designing agent teams is slow and doesn't carry over to new tasks \cite{hu2
 
 The search space can include different agent roles, prompts, models, tools and coordination structures. Rather than relying on humans to manually configure these components, ADAS automates the process of discovering effective designs. The objective being to discover configurations which perform better than manually designed alternatives.
 
-One approach to this is the use of evolutionary algorithms, which draw inspiration from biological evolution. It starts by generating a population of candidate solutions, a fitness function is then created to evaluate performance. Elitism ensures that the best-performing solutions are retained, while selected individuals are used as parents to produce new candidates through genetic operations such as mutation and crossover. Mutation introduces changes to an existing solution, while crossover combines characteristics from two parent solutions. This process repeats over successive generations, with the aim of progressively improving the overall fitness of the population. Research literature has begun applying such techniques to agentic systems.
+One approach to this is the use of evolutionary algorithms, which draw inspiration from biological evolution. It starts by generating a population of candidate solutions, a fitness function is then created to evaluate performance. Selected individuals are used as parents to produce new candidates through genetic operations such as mutation and crossover. Mutation introduces changes to an existing solution, while crossover combines characteristics from two parent solutions. This process repeats over successive generations, with the aim of progressively improving the overall fitness of the population. Research literature has begun applying such techniques to agentic systems.
 
 \subsection{Agent Benchmarks}
 
 The GAIA dataset \cite{mialon2024gaia} was the initial choice for the evaluation questions, but after further research it was found to be outdated, as it was established in 2023. 
 
-It has since been superseded by BrowseComp-Plus \cite{chen2026browsecompplus} which takes 830 questions from BrowseComp \cite{wei2025browsecomp} and pairs them with a fixed corpus of 100,195 web documents. On average, each question has 6.1 evidence documents that support the answer, 2.9 gold documents that contain it, and 76 hard negatives that look relevant but do not. 
+Hence, This study uses BrowseComp-Plus \cite{chen2026browsecompplus} instead, which takes 830 questions from BrowseComp \cite{wei2025browsecomp} and pairs them with a fixed corpus of 100,195 web documents. On average, each question has 6.1 evidence documents that support the answer, 2.9 gold documents that contain it, and 76 hard negatives that look relevant but do not. 
 
 BrowseComp questions are written backwards: the writer starts from a known answer and combines several of its details into one question \cite{wei2025browsecomp}. For example, starting from the 1990 World Cup match where Ireland played Romania, the writer produced:
 
@@ -341,7 +341,7 @@ It is evident that the questions are designed as a test of agent ability, since 
 \draw[arr2] (loop.south) -- (win);
 
 % ---------- results (bottom) ----------
-\node[rq1, text width=48mm, anchor=north] (res1) at (6.0,-6.15) {\textbf{RQ1 result:} does any team beat ReAct?\\each team vs ReAct on held-out questions,\\3 repeats};
+\node[rq1, text width=48mm, anchor=north] (res1) at (6.0,-6.15) {\textbf{RQ1 result:} does any team beat ReAct?\\each team vs ReAct on held-out questions};
 \node[rq2, text width=50mm, anchor=north, fill=orange!15] (res2) at (11.3,-6.15) {\textbf{RQ2 result:} does evolution beat the teams?\\evolved winner vs each of the six teams};
 \draw[arr1] (harness.south -| res1.north) -- (res1.north);
 \draw[arr2] (harness.south -| res2.north) -- (res2.north);
