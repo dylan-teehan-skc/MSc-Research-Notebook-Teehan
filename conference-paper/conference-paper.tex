@@ -79,13 +79,12 @@ programming interface (API) spend per question. 2) Whether a team found by fitne
 
 Finding the answer to a question is rarely a single lookup. The answer you are looking for may be spread out or hidden behind paywalls. Finding it means refining your search technique, reading sources that juxtapose one another and changing direction when leads run try. Large language models (LLMs) now simplify this work. Through weaving reasoning with tool calls, agents are now capable of searching the internet and finding results that shape its next steps. Agents thrive in open-ended, adaptive work. As expectations rise for AI agents, it brings the complexity and challenges of deploying such agents to manage arrays of tasks \cite{talebirad2023multiagent}.  
 
-In response to this researchers have developed Multi-Agent Systems, and the industry is betting on teams of agents to be the way forward  \cite{cheng2026optimas}. There has since been a proliferation towards adopting such agentic systems. Yet, the literature is divided on whether
+In response to this researchers have developed Multi-Agent Systems (MAS), and the industry is betting on teams of agents to be the way forward  \cite{cheng2026optimas}. There has since been a proliferation towards adopting such agentic systems. Yet, the literature is divided on whether
 a team of agents outperforms a single agent \cite{wang2024rethinking,kim2026capable}. Cost makes the implication of running multiple agents worse. 
 
 Choosing a team is itself a hard problem. A team designed by hand takes time to build, and a design that suits one task may fail on another. A growing body of work, known as Automated Design of Agentic Systems (ADAS), therefore designs agent systems automatically \cite{hu2024adas}. Evolutionary methods treat each team as a candidate: they score it on example questions, then combine and alter the strongest candidates to produce new teams. As structure evolves, evolution may find teams that teams that outperform those any human designer may try.
 
-This study targets two gaps in the literature. First, Kim \textit{et al.} compared generic team architectures with one agent on BrowseComp-Plus at matched compute: a decentralised team gained 9.2\%, and a centralised team was essentially flat \cite{kim2026capable}. The well-known named designs, such as ReWOO, Magentic-One and OWL, have not been compared in this way, with actual spend reported beside accuracy. Secondly, evolutionary methods that design teams, such as EvoMAS, score candidates with an LLM judge on the same questions they evolve on \cite{hu2026evomas}. No study has tested an evolved team on held-out questions against the hand-designed teams.
-
+This study targets two gaps in the literature. First, Kim \textit{et al.} compared generic team architectures with one agent on BrowseComp-Plus at matched compute: a decentralised team gained 9.2\%, and a centralised team was essentially flat \cite{kim2026capable}. The well-established MAS structures, such as ReWOO, Magentic-One and OWL, have not been compared in this way, with actual spend reported beside accuracy. Secondly, evolutionary methods that design teams, such as EvoMAS, score candidates with an LLM judge on the same questions they evolve on \cite{hu2026evomas}. No study has tested an evolved team on held-out questions against well established hand-designed teams.
 
 \section{Research Questions, Aims and Objectives}
 
@@ -96,23 +95,24 @@ outperforms a single tool-using agent at the same cost. We also question whether
 evolutionary search can create a team that performs better than these
 hand-designed teams on certain kinds of question.
 \begin{itemize}
-\item \textbf{RQ1.} How do six established, hand-designed multi-agent architectures compare with a single tool-using assistant in answering research questions of varying difficulty?
-
-\item \textbf{RQ2.} Can a multi-agent team discovered through fitness-guided evolution achieve higher answer accuracy than the six established, hand-designed architectures?
-
+\item \textbf{RQ1.} How do six published MAS structures compare with a single tool-using agent in answering research questions of varying difficulty?
+\item \textbf{RQ2.} Can a MAS structure found by fitness-guided evolution answer more questions correctly than the six published structures?
 \end{itemize}
-
-Both research questions being evalueated at the same maximum model API spend per question.
+Both questions are evaluated under the same maximum model API spend per question.
 
 \subsection{Objectives}
 \begin{enumerate}
-\item \textbf{O1:} Build a single agent and the seven widely used multi-agent team designs, all using the same model and tool-kit.
-\item \textbf{O2:} Compare the single agent with each team on the same fixed question set, under the same spending cap per question.
-\item \textbf{O3:} Build an evolutionary algorithm that generates multi-agent hierarchy designs, and test whether the best evolved design outperforms the seven hand-designed hierarchies .
+\item \textbf{O1:} Build a single ReAct agent and six published MAS structures, all sharing the same model and tools.
+\item \textbf{O2:} Run each design on the same held-out questions under the same spending cap per question, recording accuracy and actual spend.
+\item \textbf{O3:} Evolve new MAS structures and test whether the best one outperforms the six published structures.
 \end{enumerate}
-\section{Literature Review}
 
-\subsection{Literature Search Strategy}
+\subsection{Hypotheses}
+\begin{enumerate}
+\item \textbf{H1:} A single agent will match or beat the MAS structures on easier questions, while at least one structure will answer more of the harder questions correctly. Difficulty is measured by the number of evidence documents a question needs, and any gain is judged against its extra spend.
+\item \textbf{H2:} The best evolved structure will not outperform the strongest published structure across all held-out questions, because those structures are well tested and the search budget is small. It may, however, outperform them on a subset of questions that share a pattern the search can exploit.
+\end{enumerate}
+
 
 The literature was found through a seeded snowball search rather than a full systematic review. Initial searches were first run on Semantic Scholar, Scopus and Google Scholar using terms such as `evolutionary multi-agent system' and `automated agentic workflow'.
 
