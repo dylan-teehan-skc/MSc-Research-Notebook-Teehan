@@ -14,6 +14,7 @@
 \usepackage{tikz}
 \usepackage{listings}
 \renewcommand{\ttdefault}{cmtt}   % code font that every TeX install has
+\newcommand{\todo}[1]{\textcolor{red}{[#1]}}
 
 % VS Code Light+ colours for JSON
 \lstdefinelanguage{json}{
@@ -48,6 +49,8 @@ Interim Report\\}
 
 \maketitle
 
+\todo{notes for Interim are in red}
+
 \section{Title Page and Administrative Details}
 
 \begin{table}[h]
@@ -65,21 +68,22 @@ Repository & \url{https://github.com/dylan-teehan-skc/MSc-Research-Notebook-Teeh
 \end{tabularx}
 \end{table}
 
-
 \section{Abstract}
 
 Teams of large language model (LLM) agents are widely
 adopted for research tasks, yet studies disagree on whether
 a team outperforms one agent, and most reported gains are
 not cost-matched. This project asks two questions. 1) How six well-known hand-designed agent teams compare with single tool-using agent at the same maximum application
-programming interface (API) spend per question. 2) Whether a team found by fitness-guided evolution answers more questions correctly than each of the six hand-designed teams at the same spend. 
+programming interface (API) spend per question. 2) Whether a team found by fitness-guided evolution answers more questions correctly than each of the six hand-designed teams at the same spend. \todo{not finished yet}
 
 \section{Introduction and Problem Statement}
 
 
 Finding the answer to a question is rarely a single lookup. The answer you are looking for may be spread out or hidden behind paywalls. Finding it means refining your search technique, reading sources that juxtapose one another and changing direction when leads run try. Large language models (LLMs) now simplify this work. Through weaving reasoning with tool calls, agents are now capable of searching the internet and finding results that shape its next steps. Agents thrive in open-ended, adaptive work. As expectations rise for AI agents, it brings the complexity and challenges of deploying such agents to manage arrays of tasks \cite{talebirad2023multiagent}.  
 
-In response to this researchers have developed Multi-Agent Systems (MAS), and the industry is betting on teams of agents to be the way forward  \cite{cheng2026optimas}. There has since been a proliferation towards adopting such agentic systems. Yet, the literature is divided on whether
+In response to this researchers have developed Multi-Agent Systems (MAS), and the industry is betting on teams of agents to be the way forward  \cite{cheng2026optimas}. Each MAS follows a structure: which agents the team has, what role each plays, and whose output each reads. Often organised in hierarchical and peer-to-peer structures. 
+
+There has since been a proliferation towards adopting such agentic systems. Yet, the literature is divided on whether
 a team of agents outperforms a single agent \cite{wang2024rethinking,kim2026capable}. Cost makes the implication of running multiple agents worse. 
 
 Choosing a team is itself a hard problem. A team designed by hand takes time to build, and a design that suits one task may fail on another. A growing body of work, known as Automated Design of Agentic Systems (ADAS), therefore designs agent systems automatically \cite{hu2024adas}. Evolutionary methods treat each team as a candidate: they score it on example questions, then combine and alter the strongest candidates to produce new teams. As structure evolves, evolution may find teams that teams that outperform those any human designer may try.
@@ -90,10 +94,7 @@ This study targets two gaps in the literature. First, Kim \textit{et al.} compar
 
 \subsection{Research Questions and Hypotheses}
 
-The aim of this project is to measure whether a hand-designed team of agents
-outperforms a single tool-using agent at the same cost. We also question whether
-evolutionary search can create a team that performs better than these
-hand-designed teams on certain kinds of question.
+The aim of this project is to measure whether a multi-agent system outperforms a single tool-using agent at the same cost. The six structures are taken from published work; that researched designed by hand. The project also asks whether evolutionary search can find a structure that beats these established structures.
 \begin{itemize}
 \item \textbf{RQ1.} How do six published MAS structures compare with a single tool-using agent in answering research questions of varying difficulty?
 \item \textbf{RQ2.} Can a MAS structure found by fitness-guided evolution answer more questions correctly than the six published structures?
@@ -113,6 +114,10 @@ Both questions are evaluated under the same maximum model API spend per question
 \item \textbf{H2:} The best evolved structure will not outperform the strongest published structure across all held-out questions, because those structures are well tested and the search budget is small. It may, however, outperform them on a subset of questions that share a pattern the search can exploit.
 \end{enumerate}
 
+
+\section{Literature Review}
+
+\subsection{Literature Search Strategy}
 
 The literature was found through a seeded snowball search rather than a full systematic review. Initial searches were first run on Semantic Scholar, Scopus and Google Scholar using terms such as `evolutionary multi-agent system' and `automated agentic workflow'.
 
