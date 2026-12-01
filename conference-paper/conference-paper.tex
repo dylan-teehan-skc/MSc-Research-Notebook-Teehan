@@ -82,7 +82,7 @@ Repository & \url{https://github.com/dylan-teehan-skc/MSc-Research-Notebook-Teeh
 Teams of large language model (LLM) agents are widely
 adopted for research tasks, yet studies disagree on whether
 a team outperforms one agent, and most reported gains are
-not cost-matched. This project asks two questions. 1) How six well-known hand-designed agent teams compare with single tool-using agent at the same maximum application
+not cost-matched. This project asks two questions. 1) How six well-known MAS structures compare with single tool-using agent at the same maximum application
 programming interface (API) spend per question. 2) Whether a team found by fitness-guided evolution answers more questions correctly than each of the six hand-designed teams at the same spend. To answer these, a single ReAct agent and six published MAS structures will be built, all sharing the same model and tools. Each design will run on the same held-out BrowseComp-Plus questions under the same spending cap per question, recording accuracy and actual spend. New MAS structures will then be evolved using typed grammar-guided genetic programming, starting from the seven designs. Fitness rewards the number of questions a structure answers correctly, and is reduced for spending more, or using more agents, than the single ReAct agent. The best evolved structure will be tested on the same held-out questions against the six published structures.
 
 \newpage% start the Introduction at the top of the right column
