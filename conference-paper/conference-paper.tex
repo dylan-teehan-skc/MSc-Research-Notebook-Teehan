@@ -50,7 +50,7 @@ Interim Report\\}
 
 \maketitle
 
-\todo{notes for Interim are in red}
+\todo{notes are in red: Im still in the works of certain parts of the report / lit review - but interim spec says this is ok and just to outline it}
 
 \section{Title Page and Administrative Details}
 
@@ -116,7 +116,7 @@ The literature was found through a seeded snowball search rather than a full sys
 
 Four seed papers were chosen and read in full: EvoFlow \cite{zhang2025evoflow}, EvoMAS \cite{hu2026evomas} and AFlow \cite{zhang2025aflow} on automated design of multi-agent workflows, and Who\&When \cite{zhang2025whowhen} on failure attribution. From each seed, newer papers citing it were followed forwards. Snowballing stopped when it returned no new relevant papers. 
 
-Every relevant paper is logged in the \href{https://docs.google.com/spreadsheets/d/1jHJXa_w6Oe4R1duSk45B3ZXFAXkbxaE6rk9FDM63uSY/edit?usp=sharing}{literature matrix}, which records how it was found, its aim, method and key findings, its limitations, whether it supports or argues against this project's approach, and which of its references or citations to follow next. 
+Relevant papers are logged in the \href{https://docs.google.com/spreadsheets/d/1jHJXa_w6Oe4R1duSk45B3ZXFAXkbxaE6rk9FDM63uSY/edit?usp=sharing}{literature matrix}, which records how it was found, its aim, method and key findings, its limitations, whether it supports or argues against this project's approach, and which of its references or citations to follow next. 
 
 To avoid citing only work that agrees with the hypothesis, papers that argue against multi-agent teams were searched for deliberately and included. The search also changed the project's direction twice, when published work was found to cover the earlier topics. Pivots and updates are logged in the repository's \href{https://github.com/dylan-teehan-skc/MSc-Research-Notebook-Teehan/blob/main/msc-research-notebook-outline.rmd}{research notebook}.
 
@@ -139,21 +139,118 @@ To avoid citing only work that agrees with the hypothesis, papers that argue aga
 
 \subsection{From a Single Agent to Multiple}
 
-\todo{lit review on this section is in works}
+Agent designs range from one model that reasons and searches alone to teams in which each agent has its own job. The seven designs below follow that path, from a single agent to a managed team.
+
+ReAct is the simplest. It prompts one model to interleave reasoning traces with tool actions, so each search result can change the next step \cite{yao2023react}. On HotpotQA and FEVER, calls to a simple Wikipedia API reduced the hallucination and error propagation of chain-of-thought reasoning. On ALFWorld and WebShop, ReAct beat imitation and reinforcement learning methods by 34 and 10 percentage points, with only one or two examples in the prompt.
+
+ReWOO splits this loop into separate roles \cite{xu2023rewoo}. A Planner writes a blueprint of linked steps before any tool responds, a Worker calls tools to collect evidence for each step, and a Solver answers from the plan and the evidence. On HotpotQA, ReWOO was five times more token-efficient and 4\% more accurate.
+
+Self-Refine adds a critic \cite{madaan2023selfrefine}. One model writes an answer, gives feedback on it and revises it, with no extra training. Across seven tasks, refined outputs scored about 20\% higher (absolute) on average than one-step generation.
+
+The next designs run several copies of a model. In multi-agent debate, each copy proposes an answer, reads the others' responses and reasoning, and revises over several rounds towards a common answer \cite{du2023debate}. Tested mainly with three agents over two rounds, debate improved mathematical and strategic reasoning and reduced hallucinated facts.
+
+Sample-and-vote, which its authors call Agent Forest, drops the discussion \cite{li2024moreagents}. It sends the same query to several independent agents and returns the majority answer. Accuracy rises with the number of agents and the gain grows with task difficulty.
+
+The largest designs give each agent a different job and add a manager. Magentic-One is an orchestrator--worker team \cite{fourney2024magentic}. Its Orchestrator directs four workers (WebSurfer, FileSurfer, Coder and ComputerTerminal) and revises the plan when progress stalls. With GPT-4o it scored 32.33\% on GAIA, but its authors note that the dozens of model calls per task can cost perhaps several US dollars.
+
+OWL's Workforce separates planning from execution \cite{hu2025owl}. A Planner splits the task into subtasks, and a Coordinator assigns them to specialised Workers and merges their results. When a Worker reports failure, the Planner writes new subtasks. The Workforce reached 69.70\% on GAIA, the best open-source result at the time.
+
+Only Magentic-One and OWL are tested on GAIA, and none of the seven designs reports results on BrowseComp-Plus.
+
+Fig.~\ref{fig:teams} shows all seven designs in one notation.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\scriptsize, a/.style={circle, draw, minimum size=4.5mm, inner sep=0pt, fill=gray!10}, arr/.style={-Stealth}]
+% row 1
+\begin{scope}[xshift=0cm]
+\node[a] (s) at (0,0) {A};
+\draw[arr] (s) edge[loop above] node{\tiny tools} (s);
+\node at (0,-1.1) {(a) ReAct};
+\end{scope}
+\begin{scope}[xshift=2.1cm]
+\node[a] (p) at (0,0.5) {P};
+\node[a] (w) at (0,-0.1) {W};
+\node[a] (o) at (0,-0.7) {S};
+\draw[arr] (p) -- (w); \draw[arr] (w) -- (o);
+\node at (0,-1.1) {(b) ReWOO};
+\end{scope}
+\begin{scope}[xshift=4.3cm]
+\node[a] (or) at (0,0.4) {O};
+\node[a] (w1) at (-0.6,-0.5) {W};
+\node[a] (w2) at (0,-0.5) {W};
+\node[a] (w3) at (0.6,-0.5) {W};
+\draw[arr,<->] (or) -- (w1); \draw[arr,<->] (or) -- (w2); \draw[arr,<->] (or) -- (w3);
+\node at (0,-1.1) {(c) Orchestrator};
+\end{scope}
+\begin{scope}[xshift=6.6cm]
+\node[a] (g) at (-0.45,0) {G};
+\node[a] (c) at (0.45,0) {C};
+\draw[arr] (g) to[bend left] (c); \draw[arr] (c) to[bend left] node[below]{\tiny refine} (g);
+\node at (0,-1.1) {(d) Gen.--Critic};
+\end{scope}
+% row 2
+\begin{scope}[xshift=1.05cm, yshift=-2.7cm]
+\node[a] (d1) at (0,0.4) {D};
+\node[a] (d2) at (-0.5,-0.45) {D};
+\node[a] (d3) at (0.5,-0.45) {D};
+\draw[arr,<->] (d1) -- (d2); \draw[arr,<->] (d2) -- (d3); \draw[arr,<->] (d1) -- (d3);
+\node at (0,-1.1) {(e) Debate};
+\end{scope}
+\begin{scope}[xshift=3.3cm, yshift=-2.7cm]
+\node[a] (v1) at (-0.6,0.4) {A};
+\node[a] (v2) at (0,0.4) {A};
+\node[a] (v3) at (0.6,0.4) {A};
+\node[a] (vv) at (0,-0.5) {V};
+\draw[arr] (v1) -- (vv); \draw[arr] (v2) -- (vv); \draw[arr] (v3) -- (vv);
+\node at (0,-1.1) {(f) Sample--vote};
+\end{scope}
+\begin{scope}[xshift=5.55cm, yshift=-2.7cm]
+\node[a] (pl) at (0,0.55) {P};
+\node[a] (co) at (0,0) {Co};
+\node[a] (x1) at (-0.5,-0.6) {W};
+\node[a] (x2) at (0.5,-0.6) {W};
+\draw[arr] (pl) -- (co); \draw[arr,<->] (co) -- (x1); \draw[arr,<->] (co) -- (x2);
+\draw[arr] (co) to[bend right=50] node[right]{\tiny replan} (pl);
+\node at (0,-1.1) {(g) Workforce};
+\end{scope}
+\end{tikzpicture}
+
+\vspace{2mm}
+\scriptsize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\columnwidth}{@{}c l X@{}}
+\toprule
+\textbf{Node} & \textbf{Role} & \textbf{What it does} \\
+\midrule
+\textbf{A} & Agent & Answers alone with tools; in (f), one of several copies \\
+\textbf{P} & Planner & Splits the question into steps; in (g), re-plans on failure \\
+\textbf{W} & Worker & Does one step with the search tools \\
+\textbf{S} & Solver & Writes the final answer from the plan and evidence \\
+\textbf{O} & Orchestrator & Assigns work to workers and decides when to stop \\
+\textbf{G} & Generator & Writes an answer, then revises it \\
+\textbf{C} & Critic & Points out errors in the answer \\
+\textbf{D} & Debater & Answers, reads the others' answers, revises \\
+\textbf{V} & Vote & Picks the most common answer (no model call) \\
+\textbf{Co} & Coordinator & Passes steps to workers and reports failures \\
+\bottomrule
+\end{tabularx}
+\caption{Seven agent designs, from a single agent to a managed team}
+\label{fig:teams}
+\end{figure}
+
 \subsection{Automated and Evolutionary Design of Agent Teams}
 
 Hand designing agent teams is slow and doesn't carry over to new tasks \cite{hu2026evomas}. These limitations have led to a growing area of research known as Automated Design of Agentic Systems (ADAS). Aiming to invent novel agentic system designs and building blocks \cite{hu2024adas}. 
 
 The search space can include different agent roles, prompts, models, tools and coordination structures. Rather than relying on humans to manually configure these components, ADAS automates the process of discovering effective designs. The objective being to discover configurations which perform better than manually designed alternatives.
 
-One approach to this is the use of evolutionary algorithms, which draw inspiration from biological evolution. It starts by generating a population of candidate solutions, a fitness function is then created to evaluate performance. Elitism ensures that the best-performing solutions are retained, while selected individuals are used as parents to produce new candidates through genetic operations such as mutation and crossover. Mutation introduces changes to an existing solution, while crossover combines characteristics from two parent solutions. This process repeats over successive generations, with the aim of progressively improving the overall fitness of the population.
-
-Research literature has began applying such techniques to agentic systems.
+One approach to this is the use of evolutionary algorithms, which draw inspiration from biological evolution. It starts by generating a population of candidate solutions, a fitness function is then created to evaluate performance. Elitism ensures that the best-performing solutions are retained, while selected individuals are used as parents to produce new candidates through genetic operations such as mutation and crossover. Mutation introduces changes to an existing solution, while crossover combines characteristics from two parent solutions. This process repeats over successive generations, with the aim of progressively improving the overall fitness of the population. Research literature has began applying such techniques to agentic systems.
 
 
-\subsection{Benchmarks}
+\subsection{Agent Benchmarks}
 
-The GAIA dataset \cite{mialon2024gaia} was the initial choice, but after further research its clear to be outdated: its was established in 2023, and top published LLM scores now exceed its human baseline. 
+The GAIA dataset \cite{mialon2024gaia} was the initial choice for the evaluation questions, but after further research its clear to be outdated: its was established in 2023, and top published LLM scores now exceed its human baseline. 
 
 It has since been superseeded by BrowseComp-Plus \cite{chen2026browsecompplus} which takes 830 questions from BrowseComp \cite{wei2025browsecomp} and pairs them with a fixed corpus of 100,195 web documents. Each question is paired with a fixed corpus of approximately 82 documents, including six documents human annotators verify contain the answer and 76 that appear relevant but do not contain the answer. 
 
@@ -167,6 +264,33 @@ Its evident questions are designed as a test of agent ability, since no answer c
 
 \section{Requirements and Scope}
 
+
+\begin{table}[t]
+\caption{Functional (F) and non-functional (N) requirements}
+\label{tab:req}
+\centering
+\footnotesize
+\begin{tabularx}{\columnwidth}{@{}lX@{}}
+\toprule
+ID & Requirement \\
+\midrule
+F1 & Load BrowseComp-Plus questions with stable IDs; never expose gold answers to a design. \\
+F2 & Execute any valid team configuration with one model call per active node per step. \\
+F3 & Provide identical tools to all designs through one MCP server. \\
+F4 & Score answers by normalised exact match, falling back to an LLM judge with the benchmark's grading prompt. \\
+F5 & Enforce a per-question spend cap; an answer produced after the cap scores zero. \\
+F6 & Run evolutionary and random-parent search from the same seeds and budget. \\
+F7 & Record every call (role, tokens, cost, latency, status) and export results as CSV. \\
+N1 & Reproducibility: fixed seeds, pinned model version, fixed document corpus, versioned configs. \\
+N2 & Cost: total spend below \texteuro100, with a hard stop. \\
+N3 & Security: no code execution; API keys outside version control. \\
+N4 & Data protection: decrypted benchmark questions and answers never committed or published. \\
+N5 & Usability: one command per experiment; results reproducible from saved traces. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
 \section{Methodology and Development Approach}
 
 \section{Design and Architecture}
@@ -175,7 +299,14 @@ Fig.~\ref{fig:arch} shows the architecture. Both research questions run every te
 
 \subsection{Team Configuration Model}
 
-Each team is written as a short JSON file that lists its agents and who passes work to whom, taking inspiration from EvoMAS  \cite[Fig.~9]{hu2026evomas}. For each agent, the file gives its job (for example planner, worker or solver) and whose output it reads before it starts. The file also says how the final answer is chosen. Before a team runs, a checker rejects it if it has more than six agents, is nested more than four levels deep, has an agent whose output nobody uses, or has agents waiting on each other in a loop. Every agent uses the same model and tools, so teams differ only in how they are organised. The ReWOO file is shown in listing 1.
+Each team is written as a short JSON file that lists its agents and who passes work to whom, taking inspiration from EvoMAS \cite[Fig.~9]{hu2026evomas}. For each agent, the file gives its job (for example planner, worker or solver) and whose output it reads before it starts. The file also says how the final answer is chosen. Before a team runs, a checker rejects it if it:
+\begin{itemize}
+\item has more than six agents.
+\item is nested more than four levels deep.
+\item has an agent whose output nobody uses.
+\item has agents waiting on each other in a loop.
+\end{itemize}
+\noindent Every agent uses the same model and tools, so teams differ only in how they are organised. The ReWOO file is shown in Listing~\ref{lst:config}.
 
 \medskip
 
@@ -343,6 +474,27 @@ Limits: $k\le4$, $r\le3$, at most 6 agents, depth at most 4.
 
 \textbf{External funding.} In mid November, I applied to two researcher access programmes: the OpenAI Researcher Access Program, which offers up to US\$1,000 in API credits, and Google's Gemini API research programme. If successful, the additional credits will support a larger held-out evaluation set and more experimental repetitions. Regardless of the outcome, the study will proceed within the existing budget (TBD).
 
+\section{Challenges, Risks and Issues}
+
+The main challenges so far have been scope and novelty. Two earlier topics were overtaken by published work, so the project changed direction twice; each change and its reason is recorded in the \href{https://github.com/dylan-teehan-skc/MSc-Research-Notebook-Teehan/blob/main/msc-research-notebook-outline.rmd#the-pivot-log}{pivot log} in the research notebook.
+
+The main risk now is funding for API credits. Evolutionary search needs many runs, and every team--question evaluation costs model calls, so the budget limits how many generations, repeats and held-out questions the study can afford. To reduce this risk, applications have been made to the OpenAI and Gemini researcher programmes, and the spend meter enforces a hard stop so the study cannot overspend. If no credits are granted, the study will run with fewer repeats and a smaller held-out set, and will report this as a limitation.
+
+
+
+\section{Professional, Legal, Ethical and Security Considerations}\label{sec:prof}
+
+\textbf{Data protection.} The study has no human participants and processes no personal data.
+
+\textbf{Licensing.} BrowseComp-Plus questions are distributed encrypted so that they do not leak online, so no decrypted question or answer enters the repository. Model use follows the provider's terms; no live web access is needed.
+
+\textbf{Security.} No design executes code, API keys stay out of version control, and tool outputs are treated as untrusted text. No tool does more than read.
+
+\textbf{Professional standards.} The work follows the ACM Code of Ethics and BCS Code of Conduct, including honest reporting of null results.
+
+\textbf{Responsible AI.} Reporting cost with accuracy discourages costly designs that uncontrolled comparisons reward and AI tool use is declared in the notebook's transparency log.
+
+
 \begin{figure*}[t]
 \centering
 \begin{tikzpicture}[font=\scriptsize, a/.style={circle, draw, minimum size=4.5mm, inner sep=0pt, fill=gray!10}, arr/.style={-Stealth}]
@@ -440,6 +592,8 @@ Limits: $k\le4$, $r\le3$, at most 6 agents, depth at most 4.
 
 \bibitem{kim2026capable} Y. Kim \textit{et al.}, ``Capable language models can outgrow the benefits of collaboration,'' \textit{Nat. Mach. Intell.}, vol. 8, pp. 1157--1172, Jul. 2026, doi: 10.1038/s42256-026-01268-y.
 
+\bibitem{hu2024adas} S. Hu, C. Lu, and J. Clune, ``Automated design of agentic systems,'' in \textit{Proc. Int. Conf. Learn. Represent. (ICLR)}, 2025. [Online]. Available: https://arxiv.org/abs/2408.08435
+
 \bibitem{zhang2025evoflow} G. Zhang \textit{et al.}, ``EvoFlow: Evolving diverse agentic workflows on the fly,'' 2025, \textit{arXiv:2502.07373}. [Online]. Available: \url{https://arxiv.org/abs/2502.07373}
 
 \bibitem{hu2026evomas} Y. Hu \textit{et al.}, ``EvoMAS: Evolutionary generation of multi-agent systems,'' in \textit{Proc. 43rd Int. Conf. Mach. Learn. (ICML)}, 2026.
@@ -459,8 +613,6 @@ Limits: $k\le4$, $r\le3$, at most 6 agents, depth at most 4.
 \bibitem{wei2025browsecomp} J. Wei \textit{et al.}, ``BrowseComp: A simple yet challenging benchmark for browsing agents,'' 2025, \textit{arXiv:2504.12516}.
 
 \bibitem{poli2008fieldguide} R. Poli, W. B. Langdon, and N. F. McPhee, \textit{A Field Guide to Genetic Programming}. Lulu.com, 2008.
-
-\bibitem{hu2024adas} S. Hu, C. Lu, and J. Clune, ``Automated design of agentic systems,'' in \textit{Proc. Int. Conf. Learn. Represent. (ICLR)}, 2025. [Online]. Available: https://arxiv.org/abs/2408.08435
 
 
 \end{thebibliography}
