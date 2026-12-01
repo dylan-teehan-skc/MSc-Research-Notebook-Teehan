@@ -1,6 +1,10 @@
 # MSc-Research-Notebook-Teehan
 
-MSc thesis research notebook - tracking of literature review sources and methodology decisions 
+MSc research notebook: literature sources, methodology decisions and report.
+
+## Conference paper
+
+The current report is in [conference-paper/](conference-paper/) ([PDF](conference-paper/conference-paper.pdf)).
 
 ## Literature review matrix
 
