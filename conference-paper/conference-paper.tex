@@ -6,13 +6,15 @@
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{tabularx}
+\usepackage{array}
 \usepackage{textcomp}
+\PassOptionsToPackage{table}{xcolor}
 \usepackage{xcolor}
+\usepackage{etoolbox}
 \usepackage{tikz}
-% ---- PREAMBLE: top of file. Delete \usepackage{minted} and \setminted ----
 \usepackage{listings}
-\usepackage{xcolor}
-% VS Code Dark+ colours for JSON
+\renewcommand{\ttdefault}{cmtt}   % code font that every TeX install has
+
 % VS Code Light+ colours for JSON
 \lstdefinelanguage{json}{
   keywords=[1]{name,agents,id,role,reads,tools,answer_from,params,replan},
@@ -22,10 +24,16 @@
   numbers=left, numberstyle=\tiny\color{gray}, frame=single, rulecolor=\color{gray!50},
   xleftmargin=1.5em, captionpos=b, columns=fullflexible, keepspaces=true}
 
-\usetikzlibrary{arrows.meta,positioning,fit,calc}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,shapes.geometric}
 \def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
     T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
 \usepackage[colorlinks=true, urlcolor={blue!50!black}, linkcolor=black, citecolor=black]{hyperref}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+% readable tables: striped rows, more row height, no gaps around rules
+\renewcommand{\arraystretch}{1.35}
+\setlength{\aboverulesep}{0pt}\setlength{\belowrulesep}{0pt}
+\AtBeginEnvironment{tabularx}{\rowcolors{2}{gray!10}{white}}
+
 \begin{document}
 
 \title{Do Teams of AI Agents Beat One Agent?
@@ -59,6 +67,13 @@ Repository & \url{https://github.com/dylan-teehan-skc/MSc-Research-Notebook-Teeh
 
 
 \section{Abstract}
+
+Teams of large language model (LLM) agents are widely
+adopted for research tasks, yet studies disagree on whether
+a team outperforms one agent, and most reported gains are
+not cost-matched. This project asks two questions. 1) How six well-known hand-designed agent teams compare with single tool-using agent at the same maximum application
+programming interface (API) spend per question. 2) Whether a team found by fitness-guided evolution answers more questions correctly than each of the six hand-designed teams at the same spend. 
+
 \section{Introduction and Problem Statement}
 
 
@@ -66,6 +81,10 @@ Finding the answer to a question is rarely a single lookup. The answer you are l
 
 In response to this researchers have developed Multi-Agent Systems, and the industry is betting on teams of agents to be the way forward  \cite{cheng2026optimas}. There has since been a proliferation towards adopting such agentic systems. Yet, the literature is divided on whether
 a team of agents outperforms a single agent \cite{wang2024rethinking,kim2026capable}. Cost makes the implication of running multiple agents worse. 
+
+Choosing a team is itself a hard problem. A team designed by hand takes time to build, and a design that suits one task may fail on another. A growing body of work, known as Automated Design of Agentic Systems (ADAS), therefore designs agent systems automatically \cite{hu2024adas}. Evolutionary methods treat each team as a candidate: they score it on example questions, then combine and alter the strongest candidates to produce new teams. If structure matters, evolution may find teams that no human designer would try. 
+
+This study targets two gaps in the literature. First, Kim \textit{et al.} compared generic team architectures with one agent on BrowseComp-Plus at matched compute: a decentralised team gained 9.2\%, and a centralised team was essentially flat \cite{kim2026capable}. The well-known named designs, such as ReWOO, Magentic-One and OWL, have not been compared in this way, with actual spend reported beside accuracy. Secondly, evolutionary methods that design teams, such as EvoMAS, score candidates with an LLM judge on the same questions they evolve on \cite{hu2026evomas}. No study has tested an evolved team on held-out questions against the hand-designed teams.
 
 
 \section{Research Questions, Aims and Objectives}
@@ -77,7 +96,7 @@ outperforms a single tool-using agent at the same cost. We also question whether
 evolutionary search can create a team that performs better than these
 hand-designed teams on certain kinds of question.
 \begin{itemize}
-\item \textbf{RQ1.} Hw do six established, hand-designed multi-agent architectures compare with a single tool-using assistant in answering research questions of varying difficulty?
+\item \textbf{RQ1.} How do six established, hand-designed multi-agent architectures compare with a single tool-using assistant in answering research questions of varying difficulty?
 
 \item \textbf{RQ2.} Can a multi-agent team discovered through fitness-guided evolution achieve higher answer accuracy than the six established, hand-designed architectures?
 
@@ -250,9 +269,9 @@ The search uses typed grammar-guided GP \cite{poli2008fieldguide}. Teams are der
 
 A fixed-length GA was rejected because it needs repair for variable team sizes, grammatical evolution because of its low locality, and LLM-proposed edits because each child would cost a model call without a validity guarantee.
 
-\textit{Population and selection.} The initial population of 12 holds the seven seeds and five mutants of them. Each step selects a parent by a tournament of three, adds the child and removes the oldest member (aging evolution); the three fittest are kept.
+\textit{a) Population and selection.} The initial population of 12 holds the seven seeds and five mutants of them. Each step selects a parent by a tournament of three, adds the child and removes the oldest member (aging evolution); the three fittest are kept.
 
-\textit{Operators.} Mutation produces 85\% of children: it can swap a role, change $k$ or $r$ by one, wrap a subtree in Refine, Debate or Par (adding agents), unwrap one (removing agents), or regenerate a subtree. Typed crossover swaps subtrees rooted at the same non-terminal.
+\textit{b) Operators.} Mutation produces 85\% of children: it can swap a role, change $k$ or $r$ by one, wrap a subtree in Refine, Debate or Par (adding agents), unwrap one (removing agents), or regenerate a subtree. Typed crossover swaps subtrees rooted at the same non-terminal.
 
 \textit{Budget per run.} Each run is limited to about 670 team--question evaluations, spent in five stages:
 \begin{enumerate}
@@ -267,6 +286,34 @@ Typical GP runs use far more evaluations, so this small budget is a limitation t
 \subsection{Fitness Function}\label{sec:fitness}
 Fitness is the score the search uses to decide which teams survive and produce children. It asks one question: \emph{how many questions does this team answer correctly, once it is discounted for spending more, or using more agents, than the single ReAct agent?}
 
+
+The score multiplies four parts, each between 0 and 1:
+\begin{equation}
+F(T)=G_T\times A_T\times D^{\mathrm{cost}}_T\times D^{\mathrm{size}}_T.
+\label{eq:fitness}
+\end{equation}
+
+\textit{1) Gate.} $G_T=1$ if the team answers at least $\tau=80\%$ of the questions, and $0$ otherwise. Without it, its possbile a team could avoid answering questions but still look accurate.
+
+\textit{2) Accuracy.} The share of the Quesitions ($Q$) answered correctly:
+\[
+A_T=\frac{1}{|Q|}\sum_{q\in Q}s_q,
+\]
+where $s_q=1$ if question $q$ is correct, and $0$ if it is wrong or the spend cap was hit. Every question counts the same, because BrowseComp-Plus has no difficulty levels.
+
+\textit{3) Cost discount.} Let $C_T$ be the team's mean spend per question and $C_0$ the ReAct agent's. Then
+\[
+D^{\mathrm{cost}}_T=\begin{cases}1 & \text{if } C_T\le C_0,\\ (C_T/C_0)^{-\beta} & \text{otherwise.}\end{cases}
+\]
+Cost is measured relative to ReAct, so it has no units. With $\beta=0.25$, doubling spend costs 16\% of fitness, so a team must be about 19\% more accurate to justify it. At the cap of four times $C_0$ the discount is 0.71.
+
+\textit{4) Size discount.} Let $n_T$ be the number of agents and $n_0=2$. Then
+\[
+D^{\mathrm{size}}_T=e^{-\gamma\max(0,\,n_T-n_0)}.
+\]
+With $\gamma=0.03$, each agent above two costs about 3\%, so a six-agent team keeps 0.89. Without a size cost, larger structures dominate the search; it is kept small because spend already charges for extra agents.
+
+
 \begin{figure}[t]
 \centering
 \footnotesize
@@ -278,11 +325,12 @@ $\langle$Team$\rangle$ & ::= & Agent($\langle$Role$\rangle$) \\
  & $\mid$ & Refine($\langle$Team$\rangle$, Critic, $r$) \\
  & $\mid$ & Debate($k$, $r$, Agg) \\
  & $\mid$ & Plan(Planner, $\langle$Team$\rangle^{+}$, replan) \\
-$\langle$Role$\rangle$ & ::= & researcher $\mid$ worker $\mid$ critic $\mid$ solver $\mid$ verifier \\
+$\langle$Role$\rangle$ & ::= & planner $\mid$ orchestrator $\mid$ coordinator $\mid$ worker $\mid$ generator \\
+ & & $\mid$ critic $\mid$ debater $\mid$ solver $\mid$ verifier \\
 \end{tabular}\\[2pt]
 Limits: $k\le4$, $r\le3$, at most 6 agents, depth at most 4.
 \end{minipage}}
-\caption{Team grammar}
+\caption{Team grammar.}
 \label{fig:grammar}
 \end{figure}
 
