@@ -36,6 +36,7 @@
 \AtBeginEnvironment{tabularx}{\rowcolors{2}{gray!10}{white}}
 
 \begin{document}
+ \raggedbottom
 
 \title{Do Teams of AI Agents Beat One Agent?
 Comparing and Evolving Multi-Agent Research
@@ -74,10 +75,9 @@ Teams of large language model (LLM) agents are widely
 adopted for research tasks, yet studies disagree on whether
 a team outperforms one agent, and most reported gains are
 not cost-matched. This project asks two questions. 1) How six well-known hand-designed agent teams compare with single tool-using agent at the same maximum application
-programming interface (API) spend per question. 2) Whether a team found by fitness-guided evolution answers more questions correctly than each of the six hand-designed teams at the same spend. \todo{not finished yet}
+programming interface (API) spend per question. 2) Whether a team found by fitness-guided evolution answers more questions correctly than each of the six hand-designed teams at the same spend. To answer these, a single ReAct agent and six published MAS structures will be built, all sharing the same model and tools. Each design will run on the same held-out BrowseComp-Plus questions under the same spending cap per question, recording accuracy and actual spend. New MAS structures will then be evolved using typed grammar-guided genetic programming, starting from the seven designs. Fitness rewards the number of questions a structure answers correctly, and is reduced for spending more, or using more agents, than the single ReAct agent. The best evolved structure will be tested on the same held-out questions against the six published structures. \todo{this is a draft abstract just for the interim, when done i'll be redoing this}
 
 \section{Introduction and Problem Statement}
-
 
 Finding the answer to a question is rarely a single lookup. The answer you are looking for may be spread out or hidden behind paywalls. Finding it means refining your search technique, reading sources that juxtapose one another and changing direction when leads run try. Large language models (LLMs) now simplify this work. Through weaving reasoning with tool calls, agents are now capable of searching the internet and finding results that shape its next steps. Agents thrive in open-ended, adaptive work. As expectations rise for AI agents, it brings the complexity and challenges of deploying such agents to manage arrays of tasks \cite{talebirad2023multiagent}.  
 
@@ -92,30 +92,23 @@ This study targets two gaps in the literature. First, Kim \textit{et al.} compar
 
 \section{Research Questions, Aims and Objectives}
 
-\subsection{Research Questions and Hypotheses}
+\subsection{Research Questions}
 
 The aim of this project is to measure whether a multi-agent system outperforms a single tool-using agent at the same cost. The six structures are taken from published work; that researched designed by hand. The project also asks whether evolutionary search can find a structure that beats these established structures.
 \begin{itemize}
 \item \textbf{RQ1.} How do six published MAS structures compare with a single tool-using agent in answering research questions of varying difficulty?
 \item \textbf{RQ2.} Can a MAS structure found by fitness-guided evolution answer more questions correctly than the six published structures?
 \end{itemize}
-Both questions are evaluated under the same maximum model API spend per question.
-
-\subsection{Objectives}
-\begin{enumerate}
-\item \textbf{O1:} Build a single ReAct agent and six published MAS structures, all sharing the same model and tools.
-\item \textbf{O2:} Run each design on the same held-out questions under the same spending cap per question, recording accuracy and actual spend.
-\item \textbf{O3:} Evolve new MAS structures and test whether the best one outperforms the six published structures.
-\end{enumerate}
+\noindent Both questions are evaluated under the same maximum model API spend per question.
 
 \subsection{Hypotheses}
 \begin{enumerate}
 \item \textbf{H1:} A single agent will match or beat the MAS structures on easier questions, while at least one structure will answer more of the harder questions correctly. Difficulty is measured by the number of evidence documents a question needs, and any gain is judged against its extra spend.
-\item \textbf{H2:} The best evolved structure will not outperform the strongest published structure across all held-out questions, because those structures are well tested and the search budget is small. It may, however, outperform them on a subset of questions that share a pattern the search can exploit.
+\item \textbf{H2:} The best evolved structure will not outperform the strongest published structure across all held-out questions, because those structures are well tested and our search budget is small. It may, however, outperform them on a subset of questions that share a pattern the search can exploit.
 \end{enumerate}
 
 
-\section{Literature Review}
+\section{Methodology}
 
 \subsection{Literature Search Strategy}
 
@@ -126,6 +119,9 @@ Four seed papers were chosen and read in full: EvoFlow \cite{zhang2025evoflow}, 
 Every relevant paper is logged in the \href{https://docs.google.com/spreadsheets/d/1jHJXa_w6Oe4R1duSk45B3ZXFAXkbxaE6rk9FDM63uSY/edit?usp=sharing}{literature matrix}, which records how it was found, its aim, method and key findings, its limitations, whether it supports or argues against this project's approach, and which of its references or citations to follow next. 
 
 To avoid citing only work that agrees with the hypothesis, papers that argue against multi-agent teams were searched for deliberately and included. The search also changed the project's direction twice, when published work was found to cover the earlier topics. Pivots and updates are logged in the repository's \href{https://github.com/dylan-teehan-skc/MSc-Research-Notebook-Teehan/blob/main/msc-research-notebook-outline.rmd}{research notebook}.
+
+
+\section{Literature Review}
 
 \subsection{What is an Agent?}
 
@@ -142,6 +138,8 @@ To avoid citing only work that agrees with the hypothesis, papers that argue aga
 \end{enumerate}
 
 \subsection{From a Single Agent to Multiple}
+
+\todo{lit review on this section is in works}
 \subsection{Automated and Evolutionary Design of Agent Teams}
 
 Hand designing agent teams is slow and doesn't carry over to new tasks \cite{hu2026evomas}. These limitations have led to a growing area of research known as Automated Design of Agentic Systems (ADAS). Aiming to invent novel agentic system designs and building blocks \cite{hu2024adas}. 
@@ -168,6 +166,7 @@ BrowseComp questions are written backwards: the writer starts from a known answe
 Its evident questions are designed as a test of agent ability, since no answer can be reached without successive search and reasoning across multiple sources.
 
 \section{Requirements and Scope}
+
 \section{Methodology and Development Approach}
 
 \section{Design and Architecture}
@@ -176,7 +175,7 @@ Fig.~\ref{fig:arch} shows the architecture. Both research questions run every te
 
 \subsection{Team Configuration Model}
 
-Each team is written as a short JSON file that lists its agents and who passes work to whom, taking inspiration from EvoMAS  \cite[Fig.~9]{hu2026evomas}. For each agent, the file gives its job (for example planner, worker or solver) and whose output it reads before it starts. The file also says how the final answer is chosen, for example by a majority vote. Before a team runs, a checker rejects it if it has more than six agents, is nested more than four levels deep, has an agent whose output nobody uses, or has agents waiting on each other in a loop. Every agent uses the same model and tools, so teams differ only in how they are organised. The ReWOO file is shown in listing 1.
+Each team is written as a short JSON file that lists its agents and who passes work to whom, taking inspiration from EvoMAS  \cite[Fig.~9]{hu2026evomas}. For each agent, the file gives its job (for example planner, worker or solver) and whose output it reads before it starts. The file also says how the final answer is chosen. Before a team runs, a checker rejects it if it has more than six agents, is nested more than four levels deep, has an agent whose output nobody uses, or has agents waiting on each other in a loop. Every agent uses the same model and tools, so teams differ only in how they are organised. The ReWOO file is shown in listing 1.
 
 \medskip
 
